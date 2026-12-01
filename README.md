@@ -80,6 +80,7 @@
 | 五线谱怎么显示 | [五线谱](docs/五线谱.md) |
 | 曲谱从哪来、怎么同步 | [曲谱来源](docs/曲谱来源.md) · [曲谱导入SOP](docs/曲谱导入SOP.md) |
 | 相关文献（OMR 等） | [docs/papers](docs/papers/) · [Cecilia 笔记](docs/papers/Cecilia-Layout-Inclusive-OMR.md) |
+| 仓库目录怎么摆 | [仓库目录说明](docs/仓库目录说明.md) |
 | 变更流水 | [进化日志](docs/进化日志.md) |
 
 ---

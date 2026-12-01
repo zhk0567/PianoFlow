@@ -80,9 +80,20 @@ node_modules/
 # Local scratch / OCR dumps (never commit)
 _tmp_*/
 _tmp_*.png
+/tmp/
 docs/omr_audit/_*/
+docs/*.bak*
+docs/**/*.bak*
 third_party/nuget/
 /package-lock.json
+
+# Root / agent local clutter
+/.codex/
+/~/
+/_fix_*.py
+
+# Large local analysis dumps (Flowkey APK 拆包等) — keep under _archive if needed
+/artifacts/
 
 # Local bulk archive (moved dead third_party / large leftovers)
 _archive/

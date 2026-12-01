@@ -12,6 +12,7 @@
 - ~~实验室 ms / 误推进率仪表盘（非通关前置）~~ → 进行中见 [战役-跟弹可测与Android-BP.md](./战役-跟弹可测与Android-BP.md)
 - ~~rtt 低延迟对照（不默认换主引擎）~~ → 脚手架见 [战役-rtt对照评测.md](./战役-rtt对照评测.md)
 - 云私教 / 大模型聊天老师
+- **文献对照（不主动开干）**：Cecilia layout-inclusive OMR（[笔记](./papers/Cecilia-Layout-Inclusive-OMR.md)）— 对练习听音中轴影响很小；仅当「进料 OMR 准确率 / 完整谱像原 PDF」升优先级时再评估
 
 ## 四端战役外
 

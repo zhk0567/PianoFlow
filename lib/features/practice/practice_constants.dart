@@ -1,5 +1,13 @@
 import '../../shared/models/song.dart';
 
+/// Practice column bias for [PracticeConstants.stageColumn].
+/// Product shell is always balanced; other values remain for unit tests.
+enum StageLaneBias {
+  balanced,
+  waterfall,
+  staff,
+}
+
 /// Shared practice-page constants (avoid scattered magic numbers).
 abstract final class PracticeConstants {
   /// Speaker guide → mic feedback suppress window (full self-play / loud demo).
@@ -160,16 +168,26 @@ abstract final class PracticeConstants {
   }
 
   /// Practice column:
+  /// - Keyboard height is always [keyboardHCompact]/[keyboardHComfort] (clamped
+  ///   only when the stage is shorter than that). Never stretch keys into flex
+  ///   leftovers — independent of FX / staff fold.
   /// - FX on: staff hugs one engraved line; leftover → waterfall.
-  /// - FX off: keyboard and staff each take ~half the column (no giant keys).
+  /// - FX off: staff still hugs ink (no giant empty staff pad); leftover → blank
+  ///   slot above keyboard (same as folded-staff blank).
+  /// - [bias]: product shell is [StageLaneBias.balanced]; waterfall/staff remain
+  ///   for unit tests. Short windows always reserve keyboard (+ falling) floors
+  ///   before staffInk — viz must not collapse toward 0.
   ///
   /// [stageHeight] is the full column (waterfall + keyboard + gap + staff).
   /// [staffInk] is the cropped system height from the viewer, when known.
+  /// [staffCollapsed]: immersive fold — hide staff lane height.
   static ({double falling, double keyboard, double staff}) stageColumn({
     required double stageHeight,
     required bool compact,
     required bool showFalling,
     double? staffInk,
+    StageLaneBias bias = StageLaneBias.balanced,
+    bool staffCollapsed = false,
   }) {
     const gap = stageLaneGap;
     final baseKeys = compact ? keyboardHCompact : keyboardHComfort;
@@ -181,31 +199,86 @@ abstract final class PracticeConstants {
       return (falling: 0, keyboard: 0, staff: 0);
     }
 
-    if (!showFalling) {
-      // Equal split — leftover must not all pile onto the keyboard.
-      final minKeys = compact ? 88.0 : 104.0;
-      var staff = room * 0.5;
-      var keys = room - staff;
-      if (keys < minKeys) {
-        keys = minKeys.clamp(0.0, room);
-        staff = (room - keys).clamp(0.0, room);
-      } else if (staff < ink && room - minKeys >= ink) {
-        // Prefer at least one engraved line when half would crush the staff.
-        staff = ink;
-        keys = room - staff;
-      }
-      return (falling: 0, keyboard: keys, staff: staff);
+    if (staffCollapsed) {
+      // Fixed keys; leftover always above keys (waterfall paint or blank).
+      final keys = baseKeys.clamp(0.0, room);
+      final fall = (room - keys).clamp(0.0, double.infinity);
+      return (falling: fall, keyboard: keys, staff: 0);
     }
 
-    var staff = ink;
-    var keys = baseKeys;
+    if (!showFalling) {
+      // Notation desk: fixed keys; staff hugs ink — tall windows used to dump
+      // all leftover into staffH, leaving a huge empty cream pad under Verovio.
+      final keys = baseKeys.clamp(0.0, room);
+      final staffRoom = (room - keys).clamp(0.0, room);
+      final staff = ink.clamp(0.0, staffRoom);
+      final fall = (room - keys - staff).clamp(0.0, double.infinity);
+      return (falling: fall, keyboard: keys, staff: staff);
+    }
+
+    var keys = switch (bias) {
+      StageLaneBias.waterfall => (baseKeys * 0.92).clamp(72.0, baseKeys),
+      _ => baseKeys,
+    };
+
+    // Waterfall bias: reserve keys+minFall, soft-cap staff.
+    if (bias == StageLaneBias.waterfall) {
+      final minFall = compact
+          ? fallingMinHeightCompactFx
+          : fallingMinHeightComfortFx;
+      final staffSoftCap = compact ? 180.0 : 220.0;
+      keys = keys.clamp(0.0, room);
+      final reserved = (keys + minFall).clamp(0.0, room);
+      final staffRoom = (room - reserved).clamp(0.0, room);
+      final staff = ink.clamp(0.0, staffRoom).clamp(0.0, staffSoftCap);
+      final fall = (room - staff - keys).clamp(0.0, double.infinity);
+      return (falling: fall, keyboard: keys, staff: staff);
+    }
+
+    // D03 balanced (shipped): hug ink when tall, but never let staffInk eat the
+    // keyboard / waterfall floors on a short stage.
+    if (bias == StageLaneBias.balanced) {
+      final minFall = compact
+          ? fallingMinHeightCompactFx
+          : fallingMinHeightComfortFx;
+      final minKeys = compact ? 88.0 : 104.0;
+      if (keys + minFall > room) {
+        keys = minKeys;
+      }
+      keys = keys.clamp(0.0, room);
+      final reservedFall =
+          minFall.clamp(0.0, (room - keys).clamp(0.0, room));
+      final staffRoom = (room - keys - reservedFall).clamp(0.0, room);
+      // Staff may shrink below ink (scroll/clip in lane); viz keeps floors.
+      final staff = ink.clamp(0.0, staffRoom);
+      final fall = (room - staff - keys).clamp(0.0, double.infinity);
+      return (falling: fall, keyboard: keys, staff: staff);
+    }
+
+    // Staff bias (tests): clamp lower must be ≤ upper (tall staffInk / short win).
+    var staff = () {
+      final boosted = ink * 1.35;
+      final upper = (room * 0.55).clamp(0.0, room);
+      final lower = ink.clamp(0.0, upper);
+      return boosted.clamp(lower, upper);
+    }();
     var fall = room - staff - keys;
+    if (fall > 0) {
+      // Keep a readable approach strip; give leftover back to staff.
+      final minFall = compact ? 96.0 : 120.0;
+      if (fall > minFall) {
+        final gift = fall - minFall;
+        staff = (staff + gift).clamp(0.0, room - keys - minFall);
+        fall = (room - staff - keys).clamp(0.0, double.infinity);
+      }
+    }
     if (fall < 0) {
-      // Ink + keys do not fit. Keep a usable keyboard; the viewer scales the
-      // staff down instead of clipping the bass. Waterfall takes whatever remains.
       final minKeys = compact ? 72.0 : 88.0;
+      final minFall = compact ? 96.0 : 120.0;
       keys = minKeys.clamp(0.0, room);
-      staff = (room - keys).clamp(0.0, ink);
+      final reservedFall =
+          minFall.clamp(0.0, (room - keys).clamp(0.0, room));
+      staff = (room - keys - reservedFall).clamp(0.0, staff);
       fall = (room - staff - keys).clamp(0.0, double.infinity);
     }
     return (falling: fall, keyboard: keys, staff: staff);

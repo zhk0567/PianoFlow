@@ -6,6 +6,7 @@
 
 ## 体系通关战役外
 
+- **D01 舞台视觉**：停用自研 Stage3D；下一轮嵌 MIT 现成卷帘（优先 `@xromdev/pianoroll` API 桥；备选 `WebGL-Piano` 单文件需拆 UI/采样；禁盖 Flutter 层在 WebView 上）
 - ~~Android / Web：同款命中浮字、播放钮轻按压、练习页 Verovio 推送节流~~ → **企业级 P3 Pass**（浮字+Verovio 节流；播放钮按压仍可后补）
 - ~~formal 人眼校对升格生产线~~ → **企业级 P4 工厂 Pass**；诀别书六页版升 formal 仍阻塞（见验收表）
 - 跨平台 Verovio（通关时仅 Windows 完整通路）

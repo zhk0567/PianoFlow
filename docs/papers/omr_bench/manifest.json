@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "goal": "少失败能练 + 草稿音更准",
+  "policy": "results are omrDraft only; never promote to formal",
+  "preprocess": "scripts.omr_pipeline.preprocess_pdf_for_omr @300dpi staff pages",
+  "scores": [
+    {
+      "id": "xiao_xing_xing",
+      "pdf": "third_party/scores_pdf/xiao_xing_xing.pdf",
+      "tier": "easy",
+      "note": "成功率基线"
+    },
+    {
+      "id": "bella_ciao",
+      "pdf": "third_party/scores_pdf/bella_ciao.pdf",
+      "tier": "easy_mid",
+      "note": "导出稳定性"
+    },
+    {
+      "id": "clayderman_reve_damour",
+      "pdf": "third_party/scores_pdf/clayderman_reve_damour.pdf",
+      "tier": "mid",
+      "note": "钢琴织体"
+    },
+    {
+      "id": "beethoven_moonlight_sonata",
+      "pdf": "third_party/scores_pdf/beethoven_moonlight_sonata.pdf",
+      "tier": "mid_hard",
+      "note": "经典钢琴"
+    },
+    {
+      "id": "hisaishi_castle_in_the_sky",
+      "pdf": "third_party/scores_pdf/hisaishi_castle_in_the_sky.pdf",
+      "tier": "mid_hard",
+      "note": "改编谱"
+    },
+    {
+      "id": "jue_bie_shu",
+      "pdf": "third_party/scores_pdf/jue_bie_shu.pdf",
+      "tier": "hard",
+      "note": "密织；现网痛点"
+    },
+    {
+      "id": "rush_e",
+      "pdf": "third_party/scores_pdf/rush_e.pdf",
+      "tier": "hard",
+      "note": "极密压力"
+    }
+  ],
+  "engines": [
+    {
+      "id": "audiveris",
+      "via": "scripts.omr_pipeline.run_omr",
+      "license": "AGPL-family"
+    },
+    {
+      "id": "homr",
+      "via": "uvx --from homr[cpu] OR py -3.12 -m homr",
+      "license": "AGPL-3.0",
+      "python": "3.11-3.12"
+    },
+    {
+      "id": "smt",
+      "via": "optional; bekern to MusicXML TBD",
+      "license": "MIT",
+      "status": "stub"
+    }
+  ]
+}

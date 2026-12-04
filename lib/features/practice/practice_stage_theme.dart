@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../shared/models/song.dart';
 import '../../shared/theme/app_theme.dart';
+import '../../shared/theme/visual_world.dart';
 
-/// Practice-page-only skin. FX off → [standard] paper. FX on → [decorated]:
-/// the same warm family, a step deeper so the waterfall stays readable.
+/// Practice-page-only skin. FX off → standard. FX on → decorated.
 ///
 /// Staff Verovio paper stays cream (`#FFFBF5`) — never themed here.
 /// Left/right hand identity colors stay [AppColors.leftHand] / [rightHand].
@@ -43,42 +43,47 @@ class PracticeStageTheme {
   final Color textPrimary;
   final Color textSecondary;
 
-  /// Everyday practice chrome (matches global AppColors).
-  static const standard = PracticeStageTheme(
-    pageBg: AppColors.background,
-    panelBg: AppColors.surface,
-    panelAlt: AppColors.surfaceAlt,
-    panelBorder: AppColors.borderSubtle,
-    accent: AppColors.accent,
-    accentSoft: AppColors.accentSoft,
-    waterfallTop: Color(0xFFE7DDD0),
-    waterfallMid: AppColors.surface,
-    waterfallNear: Color(0x33C9843A),
-    waterfallHitGlow: Color(0x55C9843A),
-    auroraWarm: AppColors.accentWarm,
-    auroraCool: AppColors.rightHand,
-    textPrimary: AppColors.textPrimary,
-    textSecondary: AppColors.textSecondary,
-  );
+  /// Everyday practice chrome for the active visual world.
+  static PracticeStageTheme get standard {
+    final t = VisualWorldBridge.current;
+    return PracticeStageTheme(
+      pageBg: t.stagePageBg,
+      panelBg: t.stagePanelBg,
+      panelAlt: t.stagePanelAlt,
+      panelBorder: t.stagePanelBorder,
+      accent: t.stageAccent,
+      accentSoft: t.stageAccentSoft,
+      waterfallTop: t.stageWaterfallTop,
+      waterfallMid: t.stageWaterfallMid,
+      waterfallNear: t.stageWaterfallNear,
+      waterfallHitGlow: t.stageWaterfallHitGlow,
+      auroraWarm: t.stageAuroraWarm,
+      auroraCool: t.stageAuroraCool,
+      textPrimary: t.stageTextPrimary,
+      textSecondary: t.stageTextSecondary,
+    );
+  }
 
-  /// Decorative stage — warm paper, slightly deeper than [standard].
-  /// Sage accent (sliders / chips), walnut waterfall, no midnight blue or gold.
-  static const decorated = PracticeStageTheme(
-    pageBg: Color(0xFFE3D6C4),
-    panelBg: Color(0xFFF6F0E6),
-    panelAlt: Color(0xFFEADFCF),
-    panelBorder: Color(0xFFDCCFBF),
-    accent: AppColors.accent,
-    accentSoft: AppColors.accentSoft,
-    waterfallTop: Color(0xFF9C8C76),
-    waterfallMid: Color(0xFFB3A28C),
-    waterfallNear: Color(0x66A88458),
-    waterfallHitGlow: Color(0x554A6B4C),
-    auroraWarm: AppColors.accentWarm,
-    auroraCool: AppColors.rightHand,
-    textPrimary: AppColors.textPrimary,
-    textSecondary: AppColors.textSecondary,
-  );
+  /// Decorative stage for the active visual world.
+  static PracticeStageTheme get decorated {
+    final t = VisualWorldBridge.current;
+    return PracticeStageTheme(
+      pageBg: t.fxPageBg,
+      panelBg: t.fxPanelBg,
+      panelAlt: t.fxPanelAlt,
+      panelBorder: t.fxPanelBorder,
+      accent: t.fxAccent,
+      accentSoft: t.fxAccentSoft,
+      waterfallTop: t.fxWaterfallTop,
+      waterfallMid: t.fxWaterfallMid,
+      waterfallNear: t.fxWaterfallNear,
+      waterfallHitGlow: t.fxWaterfallHitGlow,
+      auroraWarm: t.fxAuroraWarm,
+      auroraCool: t.fxAuroraCool,
+      textPrimary: t.fxTextPrimary,
+      textSecondary: t.fxTextSecondary,
+    );
+  }
 
   static PracticeStageTheme of({required bool visualFxEnabled}) =>
       visualFxEnabled ? decorated : standard;

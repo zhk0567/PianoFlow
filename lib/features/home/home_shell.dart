@@ -2,10 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../shared/theme/app_theme.dart';
-import '../../shared/widgets/breakpoint_latch.dart';
+import '../shell/glass_dock.dart';
+import 'widgets/continue_mini_player.dart';
 
+/// 唯一壳：底栏单一玻璃岛（上半迷你播放 + 下半 Tab），无侧轨。
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key, required this.navigationShell});
 
@@ -18,33 +19,32 @@ class HomeShell extends StatelessWidget {
     );
   }
 
-  /// Android 首版：隐藏考试 / 工坊（桌面版保留）。
-  static List<_NavItem> get _items {
-    const core = <_NavItem>[
-      _NavItem(
+  static List<ShellDockItem> get _items {
+    const core = <ShellDockItem>[
+      ShellDockItem(
         icon: Icons.piano_outlined,
         selectedIcon: Icons.piano_rounded,
         label: '练习',
       ),
-      _NavItem(
+      ShellDockItem(
         icon: Icons.library_music_outlined,
         selectedIcon: Icons.library_music_rounded,
         label: '曲库',
       ),
     ];
-    const desktopExtra = <_NavItem>[
-      _NavItem(
+    const desktopExtra = <ShellDockItem>[
+      ShellDockItem(
         icon: Icons.fact_check_outlined,
         selectedIcon: Icons.fact_check_rounded,
         label: '考试',
       ),
-      _NavItem(
+      ShellDockItem(
         icon: Icons.handyman_outlined,
         selectedIcon: Icons.handyman_rounded,
         label: '工坊',
       ),
     ];
-    const profile = _NavItem(
+    const profile = ShellDockItem(
       icon: Icons.person_outline_rounded,
       selectedIcon: Icons.person_rounded,
       label: '我的',
@@ -55,179 +55,41 @@ class HomeShell extends StatelessWidget {
     return [...core, ...desktopExtra, profile];
   }
 
+  /// 悬浮岛大致高度（播放行 + Tab + 岛内边距）；SafeArea 另计。
+  /// 用于给各 Tab 注入底部 padding，避免最后一行被挡住且不「预留整条底栏槽」。
+  /// 矮液态玻璃岛净空（播放行压矮后约 96–110）。
+  static const double _dockClearance = 108;
+
   @override
   Widget build(BuildContext context) {
     final items = _items;
-    return WideBreakpointBuilder(
-      enter: 900,
-      exit: 860,
-      builder: (context, wide) {
-        if (wide) {
-          return Scaffold(
-            backgroundColor: AppColors.background,
-            body: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _PracticeRail(
-                  selectedIndex: navigationShell.currentIndex,
-                  items: items,
-                  onSelect: _goBranch,
-                ),
-                Expanded(child: navigationShell),
-              ],
+    final mq = MediaQuery.of(context);
+    final bottomPad = _dockClearance + mq.padding.bottom;
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      // 不用 bottomNavigationBar：那会单独占掉一整块底槽。
+      // 改为 Stack 悬浮，内容可滚到岛后方。
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          MediaQuery(
+            data: mq.copyWith(
+              padding: mq.padding.copyWith(bottom: bottomPad),
             ),
-          );
-        }
-
-        return Scaffold(
-          body: navigationShell,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: navigationShell.currentIndex,
-            onDestinationSelected: _goBranch,
-            destinations: [
-              for (final item in items)
-                NavigationDestination(
-                  icon: Icon(item.icon),
-                  selectedIcon: Icon(item.selectedIcon),
-                  label: item.label,
-                ),
-            ],
+            child: navigationShell,
           ),
-        );
-      },
-    );
-  }
-}
-
-class _NavItem {
-  const _NavItem({
-    required this.icon,
-    required this.selectedIcon,
-    required this.label,
-  });
-
-  final IconData icon;
-  final IconData selectedIcon;
-  final String label;
-}
-
-/// Narrow rail: switch sections only. Song lists stay in the page.
-class _PracticeRail extends StatelessWidget {
-  const _PracticeRail({
-    required this.selectedIndex,
-    required this.items,
-    required this.onSelect,
-  });
-
-  final int selectedIndex;
-  final List<_NavItem> items;
-  final ValueChanged<int> onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 92,
-      decoration: const BoxDecoration(
-        color: AppColors.surface,
-        border: Border(right: BorderSide(color: AppColors.borderSubtle)),
-      ),
-      child: SafeArea(
-        right: false,
-        child: Column(
-          children: [
-            const SizedBox(height: 18),
-            Container(
-              width: 40,
-              height: 40,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                'P',
-                style: AppTheme.body(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.onAccent,
-                ),
-              ),
-            ),
-            const SizedBox(height: 22),
-            for (var i = 0; i < items.length; i++)
-              _RailButton(
-                item: items[i],
-                selected: selectedIndex == i,
-                onTap: () => onSelect(i),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _RailButton extends StatelessWidget {
-  const _RailButton({
-    required this.item,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final _NavItem item;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final fg = selected ? AppColors.accent : AppColors.textSecondary;
-    const radius = BorderRadius.all(Radius.circular(14));
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 3, 8, 3),
-      child: SizedBox(
-        width: double.infinity,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOut,
-          decoration: BoxDecoration(
-            color: selected ? AppColors.accentSoft : Colors.transparent,
-            borderRadius: radius,
-          ),
-          child: Material(
-            color: Colors.transparent,
-            borderRadius: radius,
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: radius,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      selected ? item.selectedIcon : item.icon,
-                      size: 22,
-                      color: fg,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      item.label,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      style: AppTheme.body(
-                        fontSize: 11,
-                        height: 1.1,
-                        fontWeight:
-                            selected ? FontWeight.w700 : FontWeight.w500,
-                        color: fg,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: ShellGlassDock(
+              selectedIndex: navigationShell.currentIndex,
+              items: items,
+              onSelect: _goBranch,
+              dark: false,
+              header: const ContinueMiniPlayer(),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../shared/theme/app_theme.dart';
 
-class SettingsPage extends ConsumerWidget {
+class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('设置')),
       body: ListView(
@@ -25,7 +24,8 @@ class SettingsPage extends ConsumerWidget {
               subtitle: Text(
                 '互动练琴 App · Windows / Android\n'
                 '跟弹请用麦克风弹真琴（屏幕琴键仅高亮，不可点击发声）\n'
-                '曲库含正式校对谱与 OMR 草稿；草稿未逐音校对，勿当教材',
+                '曲库含正式校对谱与 OMR 草稿；草稿未逐音校对，勿当教材\n'
+                '界面：唱片架底栏 + Echo 奶油配色',
               ),
             ),
           ),

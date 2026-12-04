@@ -1,44 +1,58 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'visual_world.dart';
+
+/// Shell / chrome colors — always read [VisualWorldBridge.current].
 class AppColors {
-  /// Echo-like paper shell: warm page, cream cards, sage accent.
-  static const background = Color(0xFFEDE6D8);
-  static const surface = Color(0xFFFAF6EE);
-  static const surfaceAlt = Color(0xFFF5EFE6);
-  static const paper = Color(0xFFFFF9F0);
-  static const border = Color(0xFFD9CFC0);
-  static const borderSubtle = Color(0xFFE8DFD4);
-  static const accent = Color(0xFF4A6B4C);
-  static const accentHover = Color(0xFF3D5A3F);
-  /// Selected nav / chip wash: sage at the same lightness, blue pulled down so it stays warm paper.
-  static const accentSoft = Color(0xFFDCE8C8);
-  static const accentWarm = Color(0xFFA88458);
-  static const accentWarmSoft = Color(0xFFF0E4D4);
-  /// Ink on [accent] (sage is dark enough for white labels).
-  static const onAccent = Color(0xFFFFF9F0);
-  static const textPrimary = Color(0xFF1F1A16);
-  static const textSecondary = Color(0xFF4A433C);
-  static const textMuted = Color(0xFF6B6258);
-  static const success = Color(0xFF4A7A54);
-  static const danger = Color(0xFFA84F4F);
-  /// Cool teal — right-hand highlights (keyboard + falling notes).
-  static const rightHand = Color(0xFF3D8A9A);
-  /// Warm peach — left-hand highlights.
-  static const leftHand = Color(0xFFC4784A);
-  static const pianoWhite = Color(0xFFFFFCF7);
-  static const pianoBlack = Color(0xFF241C16);
-  /// Waiting / pressed key — warm amber, readable on both white and black keys.
-  static const keyWait = Color(0xFFC9843A);
-  /// Light text that sits on dark covers (album art), not page ink.
-  static const onCover = Color(0xFFFFF6EC);
-  static const onCoverMuted = Color(0xFFE4D3C0);
+  static VisualTokens get _t => VisualWorldBridge.current;
 
-  static const shadow = Color(0x141F1A16);
+  static Color get background => _t.background;
+  static Color get surface => _t.surface;
+  static Color get surfaceAlt => _t.surfaceAlt;
+  static Color get paper => _t.paper;
+  static Color get border => _t.border;
+  static Color get borderSubtle => _t.borderSubtle;
+  static Color get accent => _t.accent;
+  static Color get accentHover => _t.accentHover;
+  static Color get accentSoft => _t.accentSoft;
+  static Color get accentWarm => _t.accentWarm;
+  static Color get accentWarmSoft => _t.accentWarmSoft;
+  static Color get onAccent => _t.onAccent;
+  static Color get textPrimary => _t.textPrimary;
+  static Color get textSecondary => _t.textSecondary;
+  static Color get textMuted => _t.textMuted;
+  static Color get success => _t.success;
+  static Color get danger => _t.danger;
+  static Color get rightHand => _t.rightHand;
+  static Color get leftHand => _t.leftHand;
+  static Color get pianoWhite => _t.pianoWhite;
+  static Color get pianoBlack => _t.pianoBlack;
+  static Color get keyWait => _t.keyWait;
+  static Color get onCover => _t.onCover;
+  static Color get onCoverMuted => _t.onCoverMuted;
+  static Color get shadow => _t.shadow;
+  static Color get formalChipBg => _t.formalChipBg;
+  static Color get formalChipFg => _t.formalChipFg;
+  static Color get omrChipBg => _t.omrChipBg;
+  static Color get omrChipFg => _t.omrChipFg;
+  static Color get omrChipBorder => _t.omrChipBorder;
+  static Color get starIdle => _t.starIdle;
+  static Color get starActive => _t.starActive;
 
-  /// Label color that stays readable on [fill] (sage → cream, gold → ink).
+  /// Theme-independent dark inks for light surfaces (album washes, paper bands).
+  /// Never use [textPrimary] here — dark worlds set it light for stage chrome.
+  static const inkOnLight = Color(0xFF1A1612);
+  static const inkOnLightSecondary = Color(0xFF3F3832);
+  static const inkOnLightMuted = Color(0xFF5A534C);
+
+  /// Theme-independent light inks for dark surfaces (covers, stage HUD).
+  static const inkOnDark = Color(0xFFF2EDE6);
+  static const inkOnDarkMuted = Color(0xFFB8B0A4);
+
+  /// Label color that stays readable on [fill] regardless of world polarity.
   static Color onFill(Color fill) =>
-      fill.computeLuminance() > 0.45 ? textPrimary : onAccent;
+      fill.computeLuminance() > 0.45 ? inkOnLight : inkOnDark;
 }
 
 class AppRadii {
@@ -74,49 +88,52 @@ class AppTheme {
   static TextStyle display({
     double fontSize = 40,
     FontWeight fontWeight = FontWeight.w700,
-    Color color = AppColors.textPrimary,
+    Color? color,
     double height = 1.05,
     double letterSpacing = -0.8,
   }) {
     return GoogleFonts.syne(
       fontSize: fontSize,
       fontWeight: fontWeight,
-      color: color,
+      color: color ?? AppColors.textPrimary,
       height: height,
       letterSpacing: letterSpacing,
     ).copyWith(fontFamilyFallback: _cjkFallback);
   }
 
   /// UI / Chinese body — Noto Sans SC keeps CJK stroke weight even.
-  /// DM Sans has almost no CJK; mixed system fallbacks caused uneven glyphs.
   static TextStyle body({
     double fontSize = 15,
     FontWeight fontWeight = FontWeight.w400,
-    Color color = AppColors.textPrimary,
+    Color? color,
     double height = 1.45,
   }) {
     return GoogleFonts.notoSansSc(
       fontSize: fontSize,
       fontWeight: fontWeight,
-      color: color,
+      color: color ?? AppColors.textPrimary,
       height: height,
     );
   }
 
-  static LinearGradient get heroGradient => const LinearGradient(
+  static LinearGradient get heroGradient => LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          Color(0xFFF7F1E6),
-          AppColors.background,
-          Color(0xFFE4DBC9),
+          VisualWorldBridge.current.heroTop,
+          VisualWorldBridge.current.heroMid,
+          VisualWorldBridge.current.heroBottom,
         ],
-        stops: [0.0, 0.55, 1.0],
+        stops: const [0.0, 0.55, 1.0],
       );
 
-  static ThemeData light() {
-    final bodyBase =
-        GoogleFonts.notoSansScTextTheme(ThemeData.light().textTheme);
+  /// Theme for the currently selected visual world.
+  static ThemeData current() {
+    final t = VisualWorldBridge.current;
+    final isDark = t.brightness == Brightness.dark;
+    final bodyBase = GoogleFonts.notoSansScTextTheme(
+      isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme,
+    );
     final textTheme = bodyBase.copyWith(
       displayLarge: GoogleFonts.syne(textStyle: bodyBase.displayLarge),
       displayMedium: GoogleFonts.syne(textStyle: bodyBase.displayMedium),
@@ -127,39 +144,44 @@ class AppTheme {
 
     final base = ThemeData(
       useMaterial3: true,
-      brightness: Brightness.light,
+      brightness: t.brightness,
       textTheme: textTheme.apply(
-        bodyColor: AppColors.textPrimary,
-        displayColor: AppColors.textPrimary,
+        bodyColor: t.textPrimary,
+        displayColor: t.textPrimary,
       ),
-      colorScheme: const ColorScheme.light(
-        surface: AppColors.surface,
-        primary: AppColors.accent,
-        onPrimary: AppColors.onAccent,
-        primaryContainer: AppColors.accentSoft,
-        onPrimaryContainer: AppColors.accent,
-        secondary: AppColors.accentWarm,
-        onSecondary: AppColors.onAccent,
-        secondaryContainer: AppColors.accentWarmSoft,
-        onSecondaryContainer: Color(0xFF5C4630),
-        error: AppColors.danger,
-        onError: AppColors.onAccent,
-        onSurface: AppColors.textPrimary,
-        onSurfaceVariant: AppColors.textSecondary,
-        outline: AppColors.border,
-        outlineVariant: AppColors.borderSubtle,
-        surfaceContainerHighest: AppColors.surfaceAlt,
-        surfaceContainerHigh: AppColors.paper,
-        surfaceContainer: AppColors.surface,
+      colorScheme: ColorScheme(
+        brightness: t.brightness,
+        primary: t.accent,
+        onPrimary: t.onAccent,
+        primaryContainer: t.accentSoft,
+        onPrimaryContainer: t.accent,
+        secondary: t.accentWarm,
+        onSecondary: t.onAccent,
+        secondaryContainer: t.accentWarmSoft,
+        onSecondaryContainer: t.textPrimary,
+        tertiary: t.rightHand,
+        onTertiary: t.onAccent,
+        error: t.danger,
+        onError: t.onAccent,
+        surface: t.surface,
+        onSurface: t.textPrimary,
+        onSurfaceVariant: t.textSecondary,
+        outline: t.border,
+        outlineVariant: t.borderSubtle,
+        surfaceContainerHighest: t.surfaceAlt,
+        surfaceContainerHigh: t.paper,
+        surfaceContainer: t.surface,
       ),
     );
 
+    final cardBg = t.useGlass ? t.surface.withValues(alpha: 0.72) : t.surface;
+
     return base.copyWith(
-      scaffoldBackgroundColor: AppColors.background,
-      canvasColor: AppColors.background,
+      scaffoldBackgroundColor: t.background,
+      canvasColor: t.background,
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.surface,
-        foregroundColor: AppColors.textPrimary,
+        backgroundColor: t.surface,
+        foregroundColor: t.textPrimary,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -167,80 +189,78 @@ class AppTheme {
         titleTextStyle: GoogleFonts.notoSansSc(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: AppColors.textPrimary,
+          color: t.textPrimary,
         ),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: cardBg,
         surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        shadowColor: AppColors.shadow,
+        elevation: t.cardElevation,
+        shadowColor: t.shadow,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.lg),
-          side: const BorderSide(color: AppColors.borderSubtle),
+          side: BorderSide(color: t.borderSubtle),
         ),
       ),
-      dialogTheme: const DialogThemeData(
-        backgroundColor: AppColors.surface,
+      dialogTheme: DialogThemeData(
+        backgroundColor: t.surface,
         surfaceTintColor: Colors.transparent,
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.surface,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: t.surface,
         surfaceTintColor: Colors.transparent,
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: AppColors.textPrimary,
+        backgroundColor: t.textPrimary,
         contentTextStyle: GoogleFonts.notoSansSc(
-          color: AppColors.onAccent,
+          color: t.onAccent,
           fontSize: 14,
         ),
       ),
-      popupMenuTheme: const PopupMenuThemeData(
-        color: AppColors.surface,
+      popupMenuTheme: PopupMenuThemeData(
+        color: t.surface,
         surfaceTintColor: Colors.transparent,
       ),
-      listTileTheme: const ListTileThemeData(
-        iconColor: AppColors.textSecondary,
-        textColor: AppColors.textPrimary,
+      listTileTheme: ListTileThemeData(
+        iconColor: t.textSecondary,
+        textColor: t.textPrimary,
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.borderSubtle),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.accent,
-      ),
+      dividerTheme: DividerThemeData(color: t.borderSubtle),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: t.accent),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) return AppColors.onAccent;
-          return AppColors.paper;
+          if (states.contains(WidgetState.selected)) return t.onAccent;
+          return t.paper;
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) return AppColors.accent;
-          return AppColors.border;
+          if (states.contains(WidgetState.selected)) return t.accent;
+          return t.border;
         }),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surfaceAlt,
+        fillColor: t.surfaceAlt,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadii.md),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: t.border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadii.md),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: t.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadii.md),
-          borderSide: const BorderSide(color: AppColors.accent, width: 1.4),
+          borderSide: BorderSide(color: t.accent, width: 1.4),
         ),
-        hintStyle: GoogleFonts.notoSansSc(color: AppColors.textSecondary),
+        hintStyle: GoogleFonts.notoSansSc(color: t.textSecondary),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.accent,
-          foregroundColor: AppColors.onAccent,
+          backgroundColor: t.accent,
+          foregroundColor: t.onAccent,
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(
@@ -254,9 +274,9 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.textPrimary,
+          foregroundColor: t.textPrimary,
           minimumSize: const Size(48, 48),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: t.border),
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.md),
@@ -264,14 +284,14 @@ class AppTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: t.surface,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: AppColors.accentSoft,
+        indicatorColor: t.accentSoft,
         height: 68,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return GoogleFonts.notoSansSc(
-            color: selected ? AppColors.accent : AppColors.textSecondary,
+            color: selected ? t.accent : t.textSecondary,
             fontSize: 12,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
           );
@@ -279,37 +299,39 @@ class AppTheme {
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return IconThemeData(
-            color: selected ? AppColors.accent : AppColors.textSecondary,
+            color: selected ? t.accent : t.textSecondary,
           );
         }),
       ),
       navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: AppColors.surface,
-        indicatorColor: AppColors.accentSoft,
-        selectedIconTheme: const IconThemeData(color: AppColors.accent),
-        unselectedIconTheme:
-            const IconThemeData(color: AppColors.textSecondary),
+        backgroundColor: t.surface,
+        indicatorColor: t.accentSoft,
+        selectedIconTheme: IconThemeData(color: t.accent),
+        unselectedIconTheme: IconThemeData(color: t.textSecondary),
         selectedLabelTextStyle: GoogleFonts.notoSansSc(
-          color: AppColors.accent,
+          color: t.accent,
           fontWeight: FontWeight.w600,
         ),
         unselectedLabelTextStyle: GoogleFonts.notoSansSc(
-          color: AppColors.textSecondary,
+          color: t.textSecondary,
         ),
       ),
       chipTheme: base.chipTheme.copyWith(
-        backgroundColor: AppColors.surfaceAlt,
-        selectedColor: AppColors.accentSoft,
-        labelStyle: GoogleFonts.notoSansSc(color: AppColors.textPrimary),
-        side: const BorderSide(color: AppColors.border),
+        backgroundColor: t.surfaceAlt,
+        selectedColor: t.accentSoft,
+        labelStyle: GoogleFonts.notoSansSc(color: t.textPrimary),
+        side: BorderSide(color: t.border),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       ),
       sliderTheme: base.sliderTheme.copyWith(
-        activeTrackColor: AppColors.accent,
-        thumbColor: AppColors.accent,
-        inactiveTrackColor: AppColors.border,
+        activeTrackColor: t.accent,
+        thumbColor: t.accent,
+        inactiveTrackColor: t.border,
       ),
-      dividerColor: AppColors.border,
+      dividerColor: t.border,
     );
   }
+
+  /// Backward-compatible alias — always builds from the active world.
+  static ThemeData light() => current();
 }

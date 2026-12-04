@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PianoFlow · 10 套 Windows UI 方向</title>
+  <style>
+    :root {
+      --bg: #0f1114;
+      --panel: #171a1f;
+      --line: #2a3038;
+      --text: #e8eaed;
+      --muted: #9aa3ad;
+      --accent: #6ec8b8;
+      --chip: #243039;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      padding: 28px 32px 12px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: rgba(15,17,20,.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    header h1 { margin: 0 0 6px; font-size: 22px; font-weight: 650; }
+    header p { margin: 0; color: var(--muted); font-size: 13px; max-width: 920px; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center;
+    }
+    .toolbar button, .toolbar a.btn {
+      appearance: none; border: 1px solid var(--line); background: var(--chip);
+      color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 12px;
+      cursor: pointer; text-decoration: none;
+    }
+    .toolbar button.active { border-color: var(--accent); color: var(--accent); }
+    .picked {
+      margin-left: auto; font-size: 12px; color: var(--accent);
+    }
+    main { padding: 20px 32px 64px; display: grid; gap: 18px; }
+    .baseline, .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden;
+    }
+    .baseline { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0; }
+    .baseline .shot { padding: 14px; border-right: 1px solid var(--line); }
+    .baseline img { width: 100%; border-radius: 8px; display: block; border: 1px solid var(--line); }
+    .baseline .meta { padding: 18px 20px; }
+    .baseline h2, .card h2 { margin: 0 0 8px; font-size: 18px; }
+    .meta p, .body p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-size: 11px; padding: 3px 8px; border-radius: 999px;
+      background: #1d232b; color: var(--muted); border: 1px solid var(--line);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+    .card.head {
+      display: flex; justify-content: space-between; gap: 12px; align-items: flex-start;
+      padding: 14px 16px; border-bottom: 1px solid var(--line);
+    }
+    .id {
+      font-variant-numeric: tabular-nums; font-size: 12px; color: var(--accent);
+      letter-spacing: .04em;
+    }
+    .card .body { padding: 14px 16px 16px; display: grid; gap: 12px; }
+    .wire {
+      height: 168px; border-radius: 10px; border: 1px solid var(--line);
+      background: #10141a; position: relative; overflow: hidden;
+    }
+    .wire .lbl {
+      position: absolute; font-size: 9px; color: #7d8793; letter-spacing: .02em;
+    }
+    .block {
+      position: absolute; border: 1px solid #3a4552; background: #1a222c; border-radius: 4px;
+    }
+    .block.accent { background: color-mix(in srgb, var(--daccent, #6ec8b8) 28%, #1a222c); border-color: var(--daccent, #6ec8b8); }
+    .block.soft { background: #151b22; }
+    .mock {
+      border-radius: 10px; border: 1px solid var(--line); background: #0c0f13;
+      min-height: 180px; display: grid; place-items: center; overflow: hidden;
+    }
+    .mock img { width: 100%; display: block; }
+    .mock .ph { color: #66707c; font-size: 12px; padding: 24px; text-align: center; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .actions button {
+      border: 1px solid var(--line); background: #1c2430; color: var(--text);
+      border-radius: 8px; padding: 7px 12px; font-size: 12px; cursor: pointer;
+    }
+    .actions button.primary {
+      background: color-mix(in srgb, var(--accent) 22%, #1c2430);
+      border-color: var(--accent); color: #d7fff6;
+    }
+    .card.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .card.hidden { display: none; }
+    footer {
+      padding: 8px 32px 28px; color: var(--muted); font-size: 12px;
+    }
+    a { color: var(--accent); }
+    @media (max-width: 860px) {
+      .baseline { grid-template-columns: 1fr; }
+      .baseline .shot { border-right: 0; border-bottom: 1px solid var(--line); }
+      main, header { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PianoFlow Windows · 10 套 UI 方向展示</h1>
+    <p>
+      每套都重置导航拓扑与页面骨架，不只是换配色。下方「结构线框」表达布局差异；
+      「桌面 mockup」是方向气质示意（非最终实现像素稿）。详细说明见
+      <a href="../../UI方向-10套方案.md">docs/UI方向-10套方案.md</a>。
+      选定后在对话里回复编号（如 D05）。
+    </p>
+    <div class="toolbar">
+      <button type="button" class="active" data-filter="all">全部</button>
+      <button type="button" data-filter="nav">导航大改</button>
+      <button type="button" data-filter="practice">练习主次重排</button>
+      <button type="button" data-filter="library">曲库升格</button>
+      <button type="button" data-filter="tools">工具/计划向</button>
+      <span class="picked" id="picked">尚未点选</span>
+      <a class="btn" href="../../../docs/media/01_home_practice.jpg" target="_blank">现状首页</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="baseline">
+      <div class="shot">
+        <img src="../01_home_practice.jpg" alt="现状练习首页" />
+      </div>
+      <div class="meta">
+        <h2>现状 Canon · Echo 暖纸侧轨</h2>
+        <p>左窄轨五入口 · 首页续练卡+双列列表 · 曲库唱片网格 · 练习瀑布→谱→底栏。</p>
+        <p>Token：暖纸底 <code>#EDE6D8</code> + 鼠尾草绿。本次 10 套均把它当作「要被替换的旧世界」。</p>
+        <div class="tags">
+          <span class="tag">侧轨导航</span>
+          <span class="tag">卡片墙首页</span>
+          <span class="tag">暖纸浅色</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <footer>
+    开源对标仅借结构与完成度：Orfeo · Piano-ish · Piano Fitness · ChordLens · Chmodpuppets/PianoFlow 等。产品能力边界仍以 PianoFlow 本地跟弹为准。
+  </footer>
+
+  <script>
+    const directions = [
+      {
+        id: "D01",
+        name: "沉浸舞台 Immersive Stage",
+        filters: ["nav", "practice"],
+        thesis: "壳几乎消失；打开即舞台，曲库是抽屉。",
+        structure: "取消常驻侧轨 → 底 Dock；曲库/考试/工坊层叠进入。",
+        practice: "瀑布 ≥55% 视口；谱可折；控件半透明 HUD。",
+        world: "深炭舞台 · 琥珀命中 · 几何无衬线",
+        refs: "Orfeo Presentation Mode；Chmodpuppets/PianoFlow",
+        accent: "#e0a35a",
+        wire: "immersive",
+        mock: "d01-immersive.jpg",
+      },
+      {
+        id: "D02",
+        name: "谱台中心 Notation Desk",
+        filters: ["practice"],
+        thesis: "五线谱是主角；下落降为节拍辅助条。",
+        structure: "顶栏元数据 + 中心大谱 + 左队列 + 右属性。",
+        practice: "谱高 ≥ 瀑布；瀑布压成窄轨；键位高亮补直觉。",
+        world: "冷白谱纸 · 靛青墨 · 线稿出版气质",
+        refs: "Piano-ish engraved staff；MuseScore 阅读感",
+        accent: "#3d5cff",
+        wire: "notation",
+        mock: "d02-notation.jpg",
+      },
+      {
+        id: "D03",
+        name: "唱片架 Vinyl Boutique",
+        filters: ["nav", "library"],
+        thesis: "首页即货架；练习是点开唱片后沉入。",
+        structure: "横向分区货架 + 底迷你播放条；取消卡片续练首页。",
+        practice: "从货架 plunge 全屏；退出保留滚动锚点。",
+        world: "墨黑货架 · 大封面 · 脊色区分正式/草稿",
+        refs: "桌面音乐库封面墙结构",
+        accent: "#d4546a",
+        wire: "vinyl",
+        mock: "d03-vinyl.jpg",
+      },
+      {
+        id: "D04",
+        name: "教练面板 Session Coach",
+        filters: ["nav", "tools"],
+        thesis: "今天练什么优先于随便逛曲库。",
+        structure: "顶 Tab；今日三栏：计划 / 当前曲 / 统计。",
+        practice: "从计划项进入；结束回今日勾选。",
+        world: "石板灰 · 电青绿 · 清单密度",
+        refs: "PianoFitness curriculum / history",
+        accent: "#2fd3c1",
+        wire: "coach",
+        mock: "d04-coach.jpg",
+      },
+      {
+        id: "D05",
+        name: "双栏工作台 Master-Detail Bench",
+        filters: ["nav", "library"],
+        thesis: "曲单常驻左侧；右侧预览并开练，少跳路由。",
+        structure: "左 32% 持久列表 · 右 68% 详情+迷你舞台。",
+        practice: "右栏扩展或一键全屏。",
+        world: "石墨工作台 · 薄荷绿选中",
+        refs: "ChordLens 分区；邮件/IDE 主从",
+        accent: "#5bd39a",
+        wire: "master",
+        mock: "d05-master.jpg",
+      },
+      {
+        id: "D06",
+        name: "指挥台 Conductor's Console",
+        filters: ["nav", "practice"],
+        thesis: "运输条永远在顶；速度/左右手像指挥旋钮。",
+        structure: "全局顶运输条；下三等分最近/收藏/工坊；练习模态。",
+        practice: "模态舞台，顶条不断开。",
+        world: "深灰控制台 · 信号黄主控",
+        refs: "Orfeo 顶栏运输；DAW lite",
+        accent: "#f0c23a",
+        wire: "console",
+        mock: "d06-console.jpg",
+      },
+      {
+        id: "D07",
+        name: "和室 Quiet Room",
+        filters: ["nav"],
+        thesis: "极简一列；一次只做一件事。",
+        structure: "底 Dock 三键；首页单列续练+两条最近；曲库列表化。",
+        practice: "大留白；控件收边；少卡片堆。",
+        world: "和纸灰 · 漆黑字 · 一点朱红印",
+        refs: "日系生产力留白纪律",
+        accent: "#c45c48",
+        wire: "quiet",
+        mock: "d07-quiet.jpg",
+      },
+      {
+        id: "D08",
+        name: "海报墙 Poster Wall",
+        filters: ["nav", "library"],
+        thesis: "发现与曲库合并成全出血海报墙。",
+        structure: "进 App = masonry；顶浮筛选条；点封面→详情→开练。",
+        practice: "海报 plunge；徽章必须压过封面美学。",
+        world: "暮蓝青绿场 · 大封面字 · 浮层玻璃仅用于控件",
+        refs: "大封面媒体库；区别于 D03 横向货架",
+        accent: "#4f9cff",
+        wire: "poster",
+        mock: "d08-poster.jpg",
+      },
+      {
+        id: "D09",
+        name: "工具墙 Tool Wall",
+        filters: ["nav", "tools"],
+        thesis: "工坊进料抬成首页；练习是工具之一。",
+        structure: "工具砖墙：PDF/音频/试音/曲库/续练。",
+        practice: "草稿产出物挂「去跟弹」；仪器风舞台。",
+        world: "工业橄榄 · 粉笔白面板 · 等宽参数标签",
+        refs: "创意工具启动器 / project hub",
+        accent: "#9bbf4c",
+        wire: "tools",
+        mock: "d09-tools.jpg",
+      },
+      {
+        id: "D10",
+        name: "星图航行 Constellation Voyage",
+        filters: ["nav", "tools"],
+        thesis: "练习星座升格主壳：曲目是节点，练习是跃迁。",
+        structure: "可平移星图首页 + 侧迷你列表；筛选=图层。",
+        practice: "节点跃入全屏；结束点亮；克制游戏化。",
+        world: "夜靛 · 星金 · 细连线地图感",
+        refs: "现有 constellation_page 升格",
+        accent: "#f0c14a",
+        wire: "constellation",
+        mock: "d10-constellation.jpg",
+      },
+    ];
+
+    function wireHTML(kind, accent) {
+      const a = accent;
+      const common = (inner) => `<div class="wire" style="--daccent:${a}">${inner}</div>`;
+      const map = {
+        immersive: `
+          <div class="block accent" style="left:6%;top:8%;width:88%;height:58%"></div>
+          <div class="block" style="left:6%;top:70%;width:88%;height:12%"></div>
+          <div class="block soft" style="left:18%;top:88%;width:64%;height:7%;border-radius:10px"></div>
+          <span class="lbl" style="left:8%;top:10%">瀑布舞台</span>
+          <span class="lbl" style="left:8%;top:72%">琴键</span>
+          <span class="lbl" style="left:44%;top:90%">Dock</span>`,
+        notation: `
+          <div class="block soft" style="left:2%;top:6%;width:18%;height:88%"></div>
+          <div class="block accent" style="left:23%;top:18%;width:52%;height:62%"></div>
+          <div class="block" style="left:23%;top:6%;width:52%;height:9%"></div>
+          <div class="block soft" style="left:78%;top:6%;width:20%;height:88%"></div>
+          <span class="lbl" style="left:4%;top:8%">队列</span>
+          <span class="lbl" style="left:40%;top:36%">大谱面</span>
+          <span class="lbl" style="left:81%;top:8%">属性</span>`,
+        vinyl: `
+          <div class="block accent" style="left:4%;top:10%;width:22%;height:42%"></div>
+          <div class="block accent" style="left:28%;top:10%;width:22%;height:42%"></div>
+          <div class="block accent" style="left:52%;top:10%;width:22%;height:42%"></div>
+          <div class="block accent" style="left:76%;top:10%;width:20%;height:42%"></div>
+          <div class="block" style="left:4%;top:62%;width:92%;height:18%"></div>
+          <div class="block soft" style="left:4%;top:86%;width:92%;height:8%"></div>
+          <span class="lbl" style="left:6%;top:12%">货架</span>
+          <span class="lbl" style="left:6%;top:88%">播放条</span>`,
+        coach: `
+          <div class="block soft" style="left:4%;top:4%;width:92%;height:10%"></div>
+          <div class="block" style="left:4%;top:20%;width:28%;height:72%"></div>
+          <div class="block accent" style="left:36%;top:20%;width:36%;height:72%"></div>
+          <div class="block" style="left:76%;top:20%;width:20%;height:72%"></div>
+          <span class="lbl" style="left:40%;top:6%">顶 Tab</span>
+          <span class="lbl" style="left:8%;top:24%">计划</span>
+          <span class="lbl" style="left:46%;top:40%">当前曲</span>`,
+        master: `
+          <div class="block" style="left:3%;top:6%;width:30%;height:88%"></div>
+          <div class="block accent" style="left:36%;top:6%;width:61%;height:56%"></div>
+          <div class="block soft" style="left:36%;top:66%;width:61%;height:28%"></div>
+          <span class="lbl" style="left:6%;top:10%">曲单</span>
+          <span class="lbl" style="left:40%;top:12%">详情/预览</span>
+          <span class="lbl" style="left:40%;top:70%">CTA</span>`,
+        console: `
+          <div class="block accent" style="left:3%;top:4%;width:94%;height:14%"></div>
+          <div class="block" style="left:3%;top:24%;width:30%;height:68%"></div>
+          <div class="block" style="left:35%;top:24%;width:30%;height:68%"></div>
+          <div class="block" style="left:67%;top:24%;width:30%;height:68%"></div>
+          <span class="lbl" style="left:6%;top:7%">运输条</span>
+          <span class="lbl" style="left:8%;top:28%">最近</span>`,
+        quiet: `
+          <div class="block accent" style="left:22%;top:16%;width:56%;height:28%"></div>
+          <div class="block soft" style="left:22%;top:50%;width:56%;height:12%"></div>
+          <div class="block soft" style="left:22%;top:66%;width:56%;height:12%"></div>
+          <div class="block" style="left:30%;top:88%;width:40%;height:7%;border-radius:10px"></div>
+          <span class="lbl" style="left:24%;top:18%">一卡续练</span>
+          <span class="lbl" style="left:46%;top:90%">Dock</span>`,
+        poster: `
+          <div class="block soft" style="left:8%;top:4%;width:84%;height:9%;border-radius:12px"></div>
+          <div class="block accent" style="left:4%;top:18%;width:30%;height:52%"></div>
+          <div class="block accent" style="left:36%;top:18%;width:28%;height:36%"></div>
+          <div class="block accent" style="left:66%;top:18%;width:30%;height:44%"></div>
+          <div class="block accent" style="left:36%;top:58%;width:28%;height:34%"></div>
+          <span class="lbl" style="left:10%;top:6%">浮筛选</span>
+          <span class="lbl" style="left:8%;top:22%">海报</span>`,
+        tools: `
+          <div class="block accent" style="left:4%;top:8%;width:30%;height:38%"></div>
+          <div class="block accent" style="left:36%;top:8%;width:30%;height:38%"></div>
+          <div class="block accent" style="left:68%;top:8%;width:28%;height:38%"></div>
+          <div class="block" style="left:4%;top:52%;width:30%;height:38%"></div>
+          <div class="block" style="left:36%;top:52%;width:30%;height:38%"></div>
+          <div class="block soft" style="left:68%;top:52%;width:28%;height:38%"></div>
+          <span class="lbl" style="left:8%;top:12%">PDF</span>
+          <span class="lbl" style="left:40%;top:12%">音频</span>
+          <span class="lbl" style="left:72%;top:12%">试音</span>`,
+        constellation: `
+          <div class="block soft" style="left:3%;top:6%;width:18%;height:88%"></div>
+          <div class="block" style="left:24%;top:8%;width:72%;height:84%;background:
+            radial-gradient(circle at 30% 40%, color-mix(in srgb, ${a} 55%, transparent) 0 3px, transparent 4px),
+            radial-gradient(circle at 55% 28%, color-mix(in srgb, ${a} 55%, transparent) 0 3px, transparent 4px),
+            radial-gradient(circle at 70% 60%, color-mix(in srgb, ${a} 55%, transparent) 0 3px, transparent 4px),
+            radial-gradient(circle at 42% 72%, color-mix(in srgb, ${a} 55%, transparent) 0 3px, transparent 4px),
+            #121821"></div>
+          <span class="lbl" style="left:5%;top:10%">列表</span>
+          <span class="lbl" style="left:40%;top:12%">星图</span>`,
+      };
+      return common(map[kind] || map.immersive);
+    }
+
+    const grid = document.getElementById("grid");
+    const picked = document.getElementById("picked");
+    let selected = localStorage.getItem("pf-ui-dir") || "";
+
+    function render(filter = "all") {
+      grid.innerHTML = "";
+      directions.forEach((d) => {
+        if (filter !== "all" && !d.filters.includes(filter)) return;
+        const el = document.createElement("article");
+        el.className = "card" + (selected === d.id ? " selected" : "");
+        el.dataset.id = d.id;
+        el.innerHTML = `
+          <div class="head">
+            <div>
+              <div class="id">${d.id}</div>
+              <h2>${d.name}</h2>
+            </div>
+            <div class="tags"><span class="tag">${d.filters.join(" · ")}</span></div>
+          </div>
+          <div class="body">
+            <p><strong style="color:#fff;font-weight:600">${d.thesis}</strong></p>
+            ${wireHTML(d.wire, d.accent)}
+            <div class="mock" data-mock="${d.mock}">
+              <img alt="${d.id} mockup" src="${d.mock}" onerror="this.remove(); this.parentElement.insertAdjacentHTML('beforeend','<div class=ph>mockup 生成中 / 可先看上方结构线框<br/>${d.mock}</div>')" />
+            </div>
+            <p><b style="color:#cfd5dc">结构：</b>${d.structure}</p>
+            <p><b style="color:#cfd5dc">练习：</b>${d.practice}</p>
+            <p><b style="color:#cfd5dc">世界：</b>${d.world}</p>
+            <p><b style="color:#cfd5dc">对标：</b>${d.refs}</p>
+            <div class="actions">
+              <button type="button" class="primary" data-pick="${d.id}">选这个</button>
+              <button type="button" data-copy="${d.id}">复制回复文案</button>
+            </div>
+          </div>`;
+        grid.appendChild(el);
+      });
+    }
+
+    document.querySelector(".toolbar").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      document.querySelectorAll(".toolbar button[data-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.filter);
+    });
+
+    grid.addEventListener("click", async (e) => {
+      const pick = e.target.closest("[data-pick]");
+      const copy = e.target.closest("[data-copy]");
+      if (pick) {
+        selected = pick.dataset.pick;
+        localStorage.setItem("pf-ui-dir", selected);
+        picked.textContent = `当前点选：${selected}（请在 Cursor 对话里发送该编号确认）`;
+        render(document.querySelector(".toolbar button.active").dataset.filter);
+      }
+      if (copy) {
+        const text = `我选 ${copy.dataset.copy}，请按该方向重置 Windows Flutter 壳层与练习 chrome（布局/结构/视觉一体），不要只换配色。`;
+        await navigator.clipboard.writeText(text);
+        copy.textContent = "已复制";
+        setTimeout(() => (copy.textContent = "复制回复文案"), 1200);
+      }
+    });
+
+    if (selected) picked.textContent = `当前点选：${selected}（请在 Cursor 对话里发送该编号确认）`;
+    render("all");
+  </script>
+</body>
+</html>

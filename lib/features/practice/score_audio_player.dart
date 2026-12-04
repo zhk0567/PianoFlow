@@ -113,10 +113,13 @@ class ScoreAudioPlayer {
   final _position = StreamController<double>.broadcast();
   final _playingCtrl = StreamController<bool>.broadcast();
   final _metroTicks = StreamController<MetronomeTick>.broadcast();
+  final _completed = StreamController<void>.broadcast();
 
   Stream<double> get positionBeatsStream => _position.stream;
   Stream<bool> get playingStream => _playingCtrl.stream;
   Stream<MetronomeTick> get metronomeTickStream => _metroTicks.stream;
+  /// Fires once when score autoplay reaches [durationBeats] (before [stop]).
+  Stream<void> get completedStream => _completed.stream;
   bool get isPlaying => _playing;
   bool get metronomeEnabled => _metronome;
   int get metronomeBeatIndex => _metroBeat;
@@ -892,6 +895,9 @@ class ScoreAudioPlayer {
     }
 
     if (pos >= durationBeats) {
+      if (!_completed.isClosed) {
+        _completed.add(null);
+      }
       unawaited(stop());
     }
   }
@@ -910,6 +916,7 @@ class ScoreAudioPlayer {
     await _position.close();
     await _playingCtrl.close();
     await _metroTicks.close();
+    await _completed.close();
     var disposeFail = 0;
     Object? lastDisposeErr;
     for (final p in [..._notePlayers.values, ..._clickPlayers.values]) {

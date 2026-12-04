@@ -30,7 +30,7 @@ class ProfileTab extends ConsumerWidget {
           children: [
             Text(
               '我的',
-              style: AppTheme.body(fontSize: 22, fontWeight: FontWeight.w700),
+              style: AppTheme.body(fontSize: 24, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 28),
             // User block — custom layout, not ListTile (avoids subtitle clip).
@@ -118,28 +118,28 @@ class ProfileTab extends ConsumerWidget {
                     subtitle: '点亮练过的曲子',
                     onTap: () => context.push('/constellation'),
                   ),
-                  const Divider(height: 1, color: AppColors.border),
+                  Divider(height: 1, color: AppColors.border),
                   _ActionRow(
                     icon: Icons.timer_outlined,
                     title: '节拍器 · 试音',
                     subtitle: '独立节拍器与 88 键点按试音',
                     onTap: () => context.push('/sandbox'),
                   ),
-                  const Divider(height: 1, color: AppColors.border),
+                  Divider(height: 1, color: AppColors.border),
                   _ActionRow(
                     icon: Icons.graphic_eq,
                     title: '音高识别测试',
                     subtitle: '播放音频，检查识别与琴键高亮',
                     onTap: () => context.push('/pitch-test'),
                   ),
-                  const Divider(height: 1, color: AppColors.border),
+                  Divider(height: 1, color: AppColors.border),
                   _ActionRow(
                     icon: Icons.settings_outlined,
                     title: '设置',
                     subtitle: '关于与偏好',
                     onTap: () => context.push('/settings'),
                   ),
-                  const Divider(height: 1, color: AppColors.border),
+                  Divider(height: 1, color: AppColors.border),
                   _ActionRow(
                     icon: Icons.logout,
                     title: '退出登录',
@@ -236,7 +236,7 @@ class _ActionRow extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(
+            Icon(
               Icons.chevron_right,
               color: AppColors.textSecondary,
               size: 20,

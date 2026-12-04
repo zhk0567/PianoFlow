@@ -79,7 +79,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 Text(
                   widget.isRegister ? '创建账户，开始练琴' : '登录后继续练习',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.textSecondary),
+                  style: TextStyle(color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 28),
                 FilledButton(
@@ -87,15 +87,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   child: const Text('游客模式进入'),
                 ),
                 const SizedBox(height: 16),
-                const Row(
+                Row(
                   children: [
-                    Expanded(child: Divider()),
+                    const Expanded(child: Divider()),
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12),
-                      child: Text('或',
-                          style: TextStyle(color: AppColors.textSecondary)),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        '或',
+                        style: TextStyle(color: AppColors.textSecondary),
+                      ),
                     ),
-                    Expanded(child: Divider()),
+                    const Expanded(child: Divider()),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -119,7 +121,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
                 if (_error != null) ...[
                   const SizedBox(height: 12),
-                  Text(_error!, style: const TextStyle(color: AppColors.danger)),
+                  Text(_error!, style: TextStyle(color: AppColors.danger)),
                 ],
                 const SizedBox(height: 16),
                 OutlinedButton(
@@ -132,7 +134,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   },
                   child: Text(
                     widget.isRegister ? '已有账户？去登录' : '没有账户？去注册',
-                    style: const TextStyle(color: AppColors.textSecondary),
+                    style: TextStyle(color: AppColors.textSecondary),
                   ),
                 ),
               ],

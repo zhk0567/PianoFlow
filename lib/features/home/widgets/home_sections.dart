@@ -21,11 +21,11 @@ class _HomePanel extends StatelessWidget {
         color: AppColors.paper,
         borderRadius: BorderRadius.circular(AppRadii.lg),
         border: Border.all(color: AppColors.borderSubtle),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
             color: AppColors.shadow,
             blurRadius: 16,
-            offset: Offset(0, 4),
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -55,12 +55,14 @@ class HomeRecentList extends StatelessWidget {
               '还没有练习记录。点上方按钮开练第一首。',
               style: AppTheme.body(fontSize: 14, color: AppColors.textSecondary),
             ),
+            if (fill) const Spacer(),
           ],
         ),
       );
     }
 
     final items = songs.take(3).toList();
+    final rowPadV = fill ? 8.0 : 12.0;
     return _HomePanel(
       fill: fill,
       child: Column(
@@ -90,12 +92,12 @@ class HomeRecentList extends StatelessWidget {
             final s = items[i];
             return Column(
               children: [
-                if (i > 0) const Divider(height: 1, color: AppColors.border),
+                if (i > 0) Divider(height: 1, color: AppColors.border),
                 InkWell(
                   onTap: () => context.push('/practice/${s.id}'),
                   borderRadius: BorderRadius.circular(AppRadii.sm),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    padding: EdgeInsets.symmetric(vertical: rowPadV),
                     child: Row(
                       children: [
                         Expanded(
@@ -104,6 +106,8 @@ class HomeRecentList extends StatelessWidget {
                             children: [
                               Text(
                                 s.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: AppTheme.body(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
@@ -112,6 +116,8 @@ class HomeRecentList extends StatelessWidget {
                               const SizedBox(height: 4),
                               Text(
                                 s.homeRecentMetaLine,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: AppTheme.body(
                                   fontSize: 13,
                                   color: s.isOmrDraft
@@ -130,7 +136,7 @@ class HomeRecentList extends StatelessWidget {
                             color: AppColors.accent,
                           ),
                         ),
-                        const Icon(
+                        Icon(
                           Icons.chevron_right,
                           color: AppColors.textSecondary,
                           size: 20,
@@ -142,6 +148,7 @@ class HomeRecentList extends StatelessWidget {
               ],
             );
           }),
+          if (fill) const Spacer(),
         ],
       ),
     );
@@ -193,12 +200,14 @@ class HomeFavoritesList extends StatelessWidget {
               '暂无收藏。曲库封面点右上角星标即可收藏。',
               style: AppTheme.body(fontSize: 14, color: AppColors.textSecondary),
             ),
+            if (fill) const Spacer(),
           ],
         ),
       );
     }
 
     final items = songs.take(3).toList();
+    final rowPadV = fill ? 8.0 : 12.0;
     return _HomePanel(
       fill: fill,
       child: Column(
@@ -228,15 +237,15 @@ class HomeFavoritesList extends StatelessWidget {
             final s = items[i];
             return Column(
               children: [
-                if (i > 0) const Divider(height: 1, color: AppColors.border),
+                if (i > 0) Divider(height: 1, color: AppColors.border),
                 InkWell(
                   onTap: () => context.push('/practice/${s.id}'),
                   borderRadius: BorderRadius.circular(AppRadii.sm),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    padding: EdgeInsets.symmetric(vertical: rowPadV),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.star_rounded,
                           color: AppColors.accent,
                           size: 18,
@@ -248,6 +257,8 @@ class HomeFavoritesList extends StatelessWidget {
                             children: [
                               Text(
                                 s.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: AppTheme.body(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
@@ -256,6 +267,8 @@ class HomeFavoritesList extends StatelessWidget {
                               const SizedBox(height: 4),
                               Text(
                                 s.homeRecentMetaLine,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: AppTheme.body(
                                   fontSize: 13,
                                   color: s.isOmrDraft
@@ -266,7 +279,7 @@ class HomeFavoritesList extends StatelessWidget {
                             ],
                           ),
                         ),
-                        const Icon(
+                        Icon(
                           Icons.chevron_right,
                           color: AppColors.textSecondary,
                           size: 20,
@@ -278,6 +291,7 @@ class HomeFavoritesList extends StatelessWidget {
               ],
             );
           }),
+          if (fill) const Spacer(),
         ],
       ),
     );
@@ -318,13 +332,14 @@ class _HomeTodaySongState extends State<HomeTodaySong>
     final song = widget.song;
     if (song == null) return const SizedBox.shrink();
 
+    final titleSize = widget.fill ? 20.0 : 24.0;
     return _HomePanel(
       fill: widget.fill,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionTitle('今日一首'),
-          const SizedBox(height: 12),
+          SizedBox(height: widget.fill ? 8 : 12),
           InkWell(
             onTap: () => context.push('/practice/${song.id}'),
             borderRadius: BorderRadius.circular(AppRadii.md),
@@ -355,8 +370,10 @@ class _HomeTodaySongState extends State<HomeTodaySong>
                         },
                         child: Text(
                           song.title,
+                          maxLines: widget.fill ? 1 : 2,
+                          overflow: TextOverflow.ellipsis,
                           style: AppTheme.display(
-                            fontSize: 24,
+                            fontSize: titleSize,
                             letterSpacing: -0.4,
                           ),
                         ),
@@ -364,6 +381,8 @@ class _HomeTodaySongState extends State<HomeTodaySong>
                       const SizedBox(height: 8),
                       Text(
                         song.homeTodayMetaLine,
+                        maxLines: widget.fill ? 1 : 2,
+                        overflow: TextOverflow.ellipsis,
                         style: AppTheme.body(
                           fontSize: 14,
                           color: song.isOmrDraft
@@ -382,6 +401,7 @@ class _HomeTodaySongState extends State<HomeTodaySong>
               ],
             ),
           ),
+          if (widget.fill) const Spacer(),
         ],
       ),
     );

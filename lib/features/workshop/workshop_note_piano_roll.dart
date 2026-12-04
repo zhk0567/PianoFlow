@@ -527,7 +527,7 @@ class _PianoRollPainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
             text: '$m',
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textMuted,
               fontSize: 10,
               fontWeight: FontWeight.w600,
@@ -569,7 +569,7 @@ class _PianoRollPainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
             text: label,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.textSecondary,
               fontSize: 10,
               fontWeight: FontWeight.w700,

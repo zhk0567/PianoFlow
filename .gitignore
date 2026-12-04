@@ -51,6 +51,15 @@ _tools/
 # Python
 __pycache__/
 *.py[cod]
+.venv-homr/
+.venv*/
+
+# OMR engine bench scratch + results blobs (keep markdown summaries if desired)
+third_party/scores_musicxml/_omr_bench/
+docs/papers/omr_bench/results/
+
+# homr ONNX checkpoints (download locally; AGPL / large)
+third_party/omr/homr_checkpoints/
 
 # Third-party fetch scratch
 third_party/**/_fetch/

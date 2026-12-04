@@ -159,6 +159,9 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
   /// Full-score paged browse overlay (owns shared Verovio WebView).
   bool _fullScoreOpen = false;
 
+  /// Fold staff lane so waterfall / keyboard reclaim height.
+  bool _staffCollapsed = false;
+
   /// Cropped grand-staff height from the viewer. Null until the first engrave.
   double? _staffInk;
 
@@ -434,10 +437,13 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
     final ctrl = ref.read(practiceProvider(score).notifier);
     final fav = ref.watch(userLibraryProvider).favorites.contains(summary.id);
     final s = snap.settings;
-    final stage = PracticeStageTheme.of(visualFxEnabled: s.visualFxEnabled);
     final screen = MediaQuery.sizeOf(context);
     final tall = _tallLatch.update(screen.height);
     final compact = !tall;
+    // Classic balanced practice chrome (sole shipped shell).
+    final stage = PracticeStageTheme.of(
+      visualFxEnabled: s.visualFxEnabled,
+    );
 
     if (snap.settlementReady && !_settlementShowing) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -495,7 +501,10 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                     decoration: BoxDecoration(
                       color: stage.panelBg,
                       border: Border(
-                        bottom: BorderSide(color: stage.panelBorder, width: 1),
+                        bottom: BorderSide(
+                          color: stage.panelBorder,
+                          width: 1,
+                        ),
                       ),
                     ),
                     child: Row(
@@ -534,7 +543,8 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                                 '${s.mode.labelZh}'
                                 ' · ${summary.scoreKindLabelDetail}',
                                 style: AppTheme.body(
-                                  fontSize: 12,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
                                   color: summary.isOmrDraft
                                       ? stage.accent
                                       : stage.textSecondary,
@@ -544,7 +554,18 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                             ],
                           ),
                         ),
-                        // 平时练习不展示「命中 N」；结算/考试汇总仍保留。
+                        IconButton(
+                          tooltip: _staffCollapsed ? '展开五线谱' : '折叠五线谱',
+                          onPressed: () => setState(
+                            () => _staffCollapsed = !_staffCollapsed,
+                          ),
+                          icon: Icon(
+                            _staffCollapsed
+                                ? Icons.unfold_more_rounded
+                                : Icons.unfold_less_rounded,
+                            color: stage.textSecondary,
+                          ),
+                        ),
                         if (verovioPlatformSupported)
                           IconButton(
                             tooltip: '完整曲谱',
@@ -628,14 +649,14 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                             whiteKeyCount: PracticeConstants.whiteKeyCount,
                           );
                           const gap = PracticeConstants.stageLaneGap;
-                          // 瀑布=装饰特效。开：谱贴刻线，多出来的高度给瀑布。
-                          // 关：键盘与谱区约各一半（避免巨型琴键）。
                           final showFalling = s.visualFxEnabled;
                           final lanes = PracticeConstants.stageColumn(
                             stageHeight: constraints.maxHeight,
                             compact: compact,
                             showFalling: showFalling,
                             staffInk: _staffInk,
+                            bias: StageLaneBias.balanced,
+                            staffCollapsed: _staffCollapsed,
                           );
                           final fallingH = lanes.falling;
                           final keyboardH = lanes.keyboard;
@@ -645,59 +666,80 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                                   fallingH,
                                 )
                               : 1.0;
+                          final waitingFor = s.mode.isPractice
+                              ? snap.waitingFor
+                              : const <int>{};
+                          final pressed = s.mode.isAutoPlay
+                              ? const <int>{}
+                              : (s.mode.isPractice
+                                  ? snap.pressedMidi
+                                      .intersection(snap.waitingFor)
+                                  : snap.pressedMidi);
 
                           return Column(
                             children: [
-                              if (showFalling && fallingH > 0)
+                              // fallingH may be blank when FX off (staff hugs ink)
+                              // or staff folded — leftover above keys, not empty staff pad.
+                              if (fallingH > 0)
                                 SizedBox(
                                   height: fallingH,
                                   width: geo.width,
-                                  child: Stack(
-                                    fit: StackFit.expand,
-                                    children: [
-                                      RepaintBoundary(
-                                        child: ListenableBuilder(
-                                          listenable: ctrl.clock,
-                                          builder: (context, _) {
-                                            return FallingNotesLane(
-                                              geometry: geo,
-                                              notes: snap.filteredNotes,
-                                              positionBeats:
-                                                  ctrl.clock.positionBeats,
-                                              pixelsPerBeat: ppb,
-                                              waitingFor: snap.waitingFor,
-                                              visualFxEnabled: true,
-                                              ghostHits: snap.ghostHits,
-                                              showGhost: s.showGhost,
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                      RepaintBoundary(
-                                        child: PracticeVisualFxOverlay(
-                                          enabled: true,
-                                          geometry: geo,
-                                          hits: snap.sessionHitLog,
-                                          notes: snap.filteredNotes,
-                                          clock: ctrl.clock,
-                                          autoplayVisual: s.mode.isAutoPlay,
-                                          hitLineYFraction: fallingH > 1
-                                              ? (fallingH -
-                                                        PracticeConstants
-                                                            .fallingHitLineInset) /
-                                                    fallingH
-                                              : 0.98,
-                                        ),
-                                      ),
-                                      RepaintBoundary(
-                                        child: HitFeedbackOverlay(
-                                          grade: snap.lastGrade,
-                                          nonce: snap.feedbackNonce,
-                                          enhanced: true,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                  child: showFalling
+                                      ? Stack(
+                                          fit: StackFit.expand,
+                                          children: [
+                                            RepaintBoundary(
+                                              child: ListenableBuilder(
+                                                listenable: ctrl.clock,
+                                                builder: (context, _) {
+                                                  return FallingNotesLane(
+                                                    geometry: geo,
+                                                    notes:
+                                                        snap.filteredNotes,
+                                                    positionBeats: ctrl
+                                                        .clock
+                                                        .positionBeats,
+                                                    pixelsPerBeat: ppb,
+                                                    waitingFor:
+                                                        snap.waitingFor,
+                                                    visualFxEnabled: true,
+                                                    ghostHits:
+                                                        snap.ghostHits,
+                                                    showGhost: s.showGhost,
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                            RepaintBoundary(
+                                              child:
+                                                  PracticeVisualFxOverlay(
+                                                enabled: true,
+                                                geometry: geo,
+                                                hits: snap.sessionHitLog,
+                                                notes:
+                                                    snap.filteredNotes,
+                                                clock: ctrl.clock,
+                                                autoplayVisual:
+                                                    s.mode.isAutoPlay,
+                                                hitLineYFraction:
+                                                    fallingH > 1
+                                                        ? (fallingH -
+                                                              PracticeConstants
+                                                                  .fallingHitLineInset) /
+                                                            fallingH
+                                                        : 0.98,
+                                              ),
+                                            ),
+                                            RepaintBoundary(
+                                              child: HitFeedbackOverlay(
+                                                grade: snap.lastGrade,
+                                                nonce: snap.feedbackNonce,
+                                                enhanced: true,
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      : null,
                                 ),
                               SizedBox(
                                 height: keyboardH,
@@ -707,9 +749,8 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                                     color: stage.panelBg,
                                     border: Border(
                                       top: BorderSide(
-                                        color: stage.panelBorder.withValues(
-                                          alpha: 0.65,
-                                        ),
+                                        color: stage.panelBorder
+                                            .withValues(alpha: 0.65),
                                       ),
                                     ),
                                   ),
@@ -720,23 +761,12 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                                         child: _HighlightGatedKeyboard(
                                           clock: ctrl.clock,
                                           geometry: geo,
-                                          highlightAt: snap.highlightByHandAt,
-                                          waitingFor: s.mode.isPractice
-                                              ? snap.waitingFor
-                                              : const {},
-                                          // Wait mode: only light presses that hit an
-                                          // owed pitch. Neighbor-bin / ambient mic
-                                          // noise must not paint keys in gaps or idle
-                                          // (waiting empty → no pressed lights).
-                                          pressed: s.mode.isAutoPlay
-                                              ? const {}
-                                              : (s.mode.isPractice
-                                                    ? snap.pressedMidi
-                                                        .intersection(
-                                                        snap.waitingFor,
-                                                      )
-                                                    : snap.pressedMidi),
-                                          visualFxEnabled: s.visualFxEnabled,
+                                          highlightAt:
+                                              snap.highlightByHandAt,
+                                          waitingFor: waitingFor,
+                                          pressed: pressed,
+                                          visualFxEnabled:
+                                              s.visualFxEnabled,
                                         ),
                                       ),
                                       if (!showFalling)
@@ -751,20 +781,22 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                                   ),
                                 ),
                               ),
-                              SizedBox(height: gap),
-                              SizedBox(
-                                height: staffH,
-                                child: RepaintBoundary(
-                                  child: VerovioStaffLane(
-                                    score: score,
-                                    clock: ctrl.clock,
-                                    durationBeats: snap.durationBeats,
-                                    allowsSeek: s.mode.allowsSeek,
-                                    onSeek: ctrl.seek,
-                                    onInkHeight: _onStaffInk,
+                              if (staffH > 0) ...[
+                                SizedBox(height: gap),
+                                SizedBox(
+                                  height: staffH,
+                                  child: RepaintBoundary(
+                                    child: VerovioStaffLane(
+                                      score: score,
+                                      clock: ctrl.clock,
+                                      durationBeats: snap.durationBeats,
+                                      allowsSeek: s.mode.allowsSeek,
+                                      onSeek: ctrl.seek,
+                                      onInkHeight: _onStaffInk,
+                                    ),
                                   ),
                                 ),
-                              ),
+                              ],
                             ],
                           );
                         },
@@ -778,6 +810,7 @@ class _PracticeScaffoldState extends ConsumerState<_PracticeScaffold> {
                     onRestart: ctrl.restart,
                     onSettings: ctrl.updateSettings,
                     onSeek: ctrl.seek,
+                    immersiveHud: false,
                   ),
                 ],
               ),

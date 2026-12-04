@@ -46,7 +46,6 @@ abstract final class ScoreKindPolicy {
     'queen_bohemian_rhapsody',
     'rachmaninoff_op32_no5',
     'rachmaninoff_prelude_g_minor',
-    'rimsky_flight_of_the_bumblebee',
     'ru_yuan',
     'rush_e',
     'sa_ye',

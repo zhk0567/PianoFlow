@@ -29,99 +29,108 @@ class DiscoverTab extends ConsumerWidget {
       exit: 860,
       builder: (context, wide) {
         return catalog.when(
-            loading: () => const CustomScrollView(slivers: [SoftLoading()]),
-            error: (e, _) => CustomScrollView(
-              slivers: [
-                SoftError(
-                  message: '曲库加载失败（详情见控制台 [PianoFlow/Library]）',
+          loading: () => const CustomScrollView(slivers: [SoftLoading()]),
+          error: (e, _) => CustomScrollView(
+            slivers: [
+              SoftError(
+                message: '曲库加载失败（详情见控制台 [PianoFlow/Library]）',
+              ),
+            ],
+          ),
+          data: (songs) {
+            final byId = {for (final s in songs) s.id: s};
+            final recent = library.recent
+                .map((id) => byId[id])
+                .whereType<SongSummary>()
+                .toList();
+            final favorites = library.favorites
+                .map((id) => byId[id])
+                .whereType<SongSummary>()
+                .toList();
+            final continueSong = recent.isEmpty ? null : recent.first;
+            final beginner = DiscoverSongPicks.beginner(songs);
+            final today = DiscoverSongPicks.todaySong(
+              songs,
+              stats.bySong.keys.toSet(),
+            );
+
+            VoidCallback? onPrimary;
+            if (continueSong != null) {
+              onPrimary = () => context.push('/practice/${continueSong.id}');
+            } else if (beginner != null) {
+              onPrimary = () => context.push('/practice/${beginner.id}');
+            } else {
+              onPrimary = () => context.go('/library');
+            }
+
+            // post 延迟：先设收藏筛选再切 tab，避免首页收藏入口闪退回归。
+            void openLibraryFavorites() {
+              final enableFilter = favorites.isNotEmpty;
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                ref
+                    .read(libraryFavoritesOnlyProvider.notifier)
+                    .setEnabled(enableFilter);
+                if (context.mounted) context.go('/library');
+              });
+            }
+
+            final piece = continueSong ?? beginner;
+            final cta = continueSong != null
+                ? '继续练习'
+                : (beginner != null ? '从这首开始' : '去曲库看看');
+            final body = _PracticeHomeBody(
+              wide: wide,
+              piece: piece,
+              cta: cta,
+              onPrimary: onPrimary,
+              recent: recent,
+              favorites: favorites,
+              today: today,
+              onOpenLibraryFavorites: openLibraryFavorites,
+            );
+
+            // 窄屏：可滚动单列。
+            if (!wide) {
+              return Align(
+                alignment: Alignment.topCenter,
+                child: CustomScrollView(
+                  slivers: [
+                    SliverToBoxAdapter(child: body),
+                  ],
                 ),
-              ],
-            ),
-            data: (songs) {
-              final byId = {for (final s in songs) s.id: s};
-              final recent = library.recent
-                  .map((id) => byId[id])
-                  .whereType<SongSummary>()
-                  .toList();
-              final favorites = library.favorites
-                  .map((id) => byId[id])
-                  .whereType<SongSummary>()
-                  .toList();
-              final continueSong = recent.isEmpty ? null : recent.first;
-              final beginner = DiscoverSongPicks.beginner(songs);
-              final today = DiscoverSongPicks.todaySong(
-                songs,
-                stats.bySong.keys.toSet(),
               );
+            }
 
-              VoidCallback? onPrimary;
-              if (continueSong != null) {
-                onPrimary = () => context.push('/practice/${continueSong.id}');
-              } else if (beginner != null) {
-                onPrimary = () => context.push('/practice/${beginner.id}');
-              } else {
-                onPrimary = () => context.go('/library');
-              }
-
-              // post 延迟：先设收藏筛选再切 tab，避免首页收藏入口闪退回归。
-              void openLibraryFavorites() {
-                final enableFilter = favorites.isNotEmpty;
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  ref
-                      .read(libraryFavoritesOnlyProvider.notifier)
-                      .setEnabled(enableFilter);
-                  if (context.mounted) context.go('/library');
-                });
-              }
-
-              final piece = continueSong ?? beginner;
-              final cta = continueSong != null
-                  ? '继续练习'
-                  : (beginner != null ? '从这首开始' : '去曲库看看');
-              final body = _PracticeHomeBody(
-                wide: wide,
-                piece: piece,
-                cta: cta,
-                onPrimary: onPrimary,
-                recent: recent,
-                favorites: favorites,
-                today: today,
-                onOpenLibraryFavorites: openLibraryFavorites,
-              );
-
-              // 窄屏：顶对齐单列，避免在手机高度里把卡片摊开。
-              if (!wide) {
-                return Align(
-                  alignment: Alignment.topCenter,
-                  child: CustomScrollView(
-                    slivers: [
-                      SliverToBoxAdapter(child: body),
-                    ],
-                  ),
-                );
-              }
-
-              // 宽屏：整块在主区可用区域内水平、垂直居中；宽度仍封顶 1080。
-              return LayoutBuilder(
-                builder: (context, constraints) {
-                  final minHeight = constraints.maxHeight.isFinite
-                      ? constraints.maxHeight
-                      : 0.0;
-                  return SingleChildScrollView(
+            // 宽屏：内容自然高度 + 水平封顶居中；大窗不把卡片纵向撑出空白。
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                final bottom = MediaQuery.paddingOf(context).bottom;
+                final maxH = constraints.maxHeight.isFinite
+                    ? (constraints.maxHeight - bottom).clamp(0.0, double.infinity)
+                    : double.infinity;
+                final maxW = constraints.maxWidth > 920
+                    ? 920.0
+                    : constraints.maxWidth;
+                return Padding(
+                  padding: EdgeInsets.only(bottom: bottom),
+                  child: Align(
+                    alignment: Alignment.center,
                     child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: minHeight),
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 1080),
-                          child: body,
-                        ),
+                      constraints: BoxConstraints(
+                        maxWidth: maxW,
+                        maxHeight: maxH,
+                      ),
+                      child: SingleChildScrollView(
+                        // 极矮窗才滚；常态内容矮于视口，不出现空卡片拉伸。
+                        child: body,
                       ),
                     ),
-                  );
-                },
-              );
-            },
-          );
+                  ),
+                );
+              },
+            );
+          },
+        );
       },
     );
   }
@@ -150,77 +159,81 @@ class _PracticeHomeBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final horizontal = wide ? 28.0 : 20.0;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(horizontal, wide ? 28 : 20, horizontal, 0),
-          child: Text(
+    final horizontal = wide ? 24.0 : 20.0;
+    final titlePadTop = wide ? 16.0 : 20.0;
+    final gapAfterTitle = wide ? 10.0 : 16.0;
+    final gapAfterContinue = wide ? 12.0 : 20.0;
+    final bottomPad = wide
+        ? 8.0
+        : MediaQuery.paddingOf(context).bottom.clamp(36.0, 200.0);
+
+    final continueCard = _ContinueCard(
+      title: piece?.title ?? '还没有曲子',
+      meta: piece?.homeHeroMetaLine ?? '去曲库选一首再开练',
+      draft: piece?.isOmrDraft == true,
+      cta: cta,
+      onPressed: onPrimary,
+      compact: !wide,
+      dense: wide,
+    );
+
+    final mid = wide
+        ? Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 5,
+                child: HomeRecentList(songs: recent),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 4,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    HomeFavoritesList(
+                      songs: favorites,
+                      onOpenLibraryFavorites: onOpenLibraryFavorites,
+                    ),
+                    const SizedBox(height: 12),
+                    HomeTodaySong(song: today),
+                  ],
+                ),
+              ),
+            ],
+          )
+        : Column(
+            children: [
+              HomeRecentList(songs: recent),
+              const SizedBox(height: 16),
+              HomeFavoritesList(
+                songs: favorites,
+                onOpenLibraryFavorites: onOpenLibraryFavorites,
+              ),
+              const SizedBox(height: 16),
+              HomeTodaySong(song: today),
+            ],
+          );
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(horizontal, titlePadTop, horizontal, bottomPad),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
             '练习',
             style: AppTheme.body(
               fontSize: 22,
               fontWeight: FontWeight.w700,
             ),
           ),
-        ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(horizontal, 16, horizontal, 0),
-          child: _ContinueCard(
-            title: piece?.title ?? '还没有曲子',
-            meta: piece?.homeHeroMetaLine ?? '去曲库选一首再开练',
-            draft: piece?.isOmrDraft == true,
-            cta: cta,
-            onPressed: onPrimary,
-            compact: !wide,
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(horizontal, 20, horizontal, 36),
-          child: wide
-              ? IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        flex: 5,
-                        child: HomeRecentList(
-                          songs: recent,
-                          fill: true,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        flex: 4,
-                        child: Column(
-                          children: [
-                            HomeFavoritesList(
-                              songs: favorites,
-                              onOpenLibraryFavorites: onOpenLibraryFavorites,
-                            ),
-                            const SizedBox(height: 16),
-                            HomeTodaySong(song: today),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              : Column(
-                  children: [
-                    HomeRecentList(songs: recent),
-                    const SizedBox(height: 16),
-                    HomeFavoritesList(
-                      songs: favorites,
-                      onOpenLibraryFavorites: onOpenLibraryFavorites,
-                    ),
-                    const SizedBox(height: 16),
-                    HomeTodaySong(song: today),
-                  ],
-                ),
-        ),
-      ],
+          SizedBox(height: gapAfterTitle),
+          continueCard,
+          SizedBox(height: gapAfterContinue),
+          mid,
+        ],
+      ),
     );
   }
 }
@@ -233,6 +246,7 @@ class _ContinueCard extends StatelessWidget {
     required this.cta,
     required this.onPressed,
     required this.compact,
+    this.dense = false,
   });
 
   final String title;
@@ -241,6 +255,7 @@ class _ContinueCard extends StatelessWidget {
   final String cta;
   final VoidCallback? onPressed;
   final bool compact;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -265,11 +280,11 @@ class _ContinueCard extends StatelessWidget {
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: radius,
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
             color: AppColors.shadow,
-            blurRadius: 16,
-            offset: Offset(0, 4),
+            blurRadius: dense ? 10 : 16,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -285,7 +300,12 @@ class _ContinueCard extends StatelessWidget {
               border: Border.all(color: AppColors.borderSubtle),
             ),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+              padding: EdgeInsets.fromLTRB(
+                dense ? 18 : 22,
+                dense ? 14 : 20,
+                dense ? 18 : 22,
+                dense ? 14 : 20,
+              ),
               child: body,
             ),
           ),
@@ -299,25 +319,29 @@ class _ContinueCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '现在练',
+          '正在练',
           style: AppTheme.body(
             fontSize: 12,
             fontWeight: FontWeight.w600,
             color: AppColors.accent,
           ),
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: dense ? 4 : 6),
         Text(
           title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: AppTheme.body(
-            fontSize: compact ? 22 : 26,
+            fontSize: compact ? 22 : (dense ? 22 : 26),
             fontWeight: FontWeight.w700,
             height: 1.2,
           ),
         ),
-        const SizedBox(height: 6),
+        SizedBox(height: dense ? 4 : 6),
         Text(
           meta,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: AppTheme.body(
             fontSize: 14,
             color: draft ? AppColors.accentWarm : AppColors.textSecondary,

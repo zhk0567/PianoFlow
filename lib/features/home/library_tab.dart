@@ -89,25 +89,34 @@ class _LibraryTabState extends ConsumerState<LibraryTab> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '曲库',
+                      '全部唱片',
                       style: AppTheme.body(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '按谱种、难度或风格挑一张，直接开练',
+                      '横向货架看完再来这里筛选 · 正式谱与 OMR 草稿诚实标注',
                       style: AppTheme.body(
-                        fontSize: 14,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 20),
                     TextField(
+                      style: AppTheme.body(color: AppColors.textPrimary),
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.search_rounded),
+                        prefixIcon: Icon(
+                          Icons.search_rounded,
+                          color: AppColors.textSecondary,
+                        ),
                         hintText: '搜索曲名、作曲家、风格或谱种',
+                        hintStyle: AppTheme.body(
+                          color: AppColors.textSecondary,
+                        ),
                         filled: true,
                         fillColor: AppColors.surface,
                       ),
@@ -134,7 +143,8 @@ class _LibraryTabState extends ConsumerState<LibraryTab> {
                       Text(
                         SongSummary.omrHonestyNotice,
                         style: AppTheme.body(
-                          fontSize: 12,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.accent,
                         ),
                       ),
@@ -147,7 +157,7 @@ class _LibraryTabState extends ConsumerState<LibraryTab> {
                               ? '${filtered.length} 首收藏'
                               : '${filtered.length} 张唱片',
                       style: AppTheme.body(
-                        fontSize: 13,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.textMuted,
                       ),
@@ -318,9 +328,7 @@ class _ShelfChip extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: selected
-                  ? AppColors.accent
-                  : AppColors.borderSubtle,
+              color: selected ? AppColors.accent : AppColors.borderSubtle,
             ),
           ),
           alignment: Alignment.center,
@@ -328,7 +336,7 @@ class _ShelfChip extends StatelessWidget {
             label,
             style: AppTheme.body(
               fontSize: 13,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
               color: selected ? AppColors.onAccent : AppColors.textSecondary,
             ),
           ),
@@ -348,40 +356,29 @@ class RecordShelfGrid extends StatelessWidget {
   final List<SongSummary> songs;
   final bool wide;
 
-  static int columnsForWidth(double width) {
-    if (width < 420) return 1;
-    if (width < 720) return 2;
-    if (width < 980) return 3;
-    if (width < 1280) return 4;
-    return 5;
-  }
+  /// 曲库唱片架固定一行 6 张；窄窗缩小卡片，不随宽度改列数。
+  static const int fixedCrossAxisCount = 6;
 
   @override
   Widget build(BuildContext context) {
     const gap = 14.0;
     final hPad = wide ? 32.0 : 20.0;
 
+    final bottom = MediaQuery.paddingOf(context).bottom;
     return SliverPadding(
-      padding: EdgeInsets.fromLTRB(hPad, 0, hPad, 40),
-      sliver: SliverLayoutBuilder(
-        builder: (context, constraints) {
-          final cols = columnsForWidth(constraints.crossAxisExtent);
+      padding: EdgeInsets.fromLTRB(hPad, 0, hPad, bottom > 0 ? bottom : 40),
+      sliver: SliverGrid(
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: fixedCrossAxisCount,
+          mainAxisSpacing: gap,
+          crossAxisSpacing: gap,
           // Nearly square album covers — title overlays bottom, no extra text block.
-          final aspect = cols == 1 ? 1.15 : 1.0;
-
-          return SliverGrid(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: cols,
-              mainAxisSpacing: gap,
-              crossAxisSpacing: gap,
-              childAspectRatio: aspect,
-            ),
-            delegate: SliverChildBuilderDelegate(
-              (context, index) => RecordAlbumCard(song: songs[index]),
-              childCount: songs.length,
-            ),
-          );
-        },
+          childAspectRatio: 1.0,
+        ),
+        delegate: SliverChildBuilderDelegate(
+          (context, index) => RecordAlbumCard(song: songs[index]),
+          childCount: songs.length,
+        ),
       ),
     );
   }

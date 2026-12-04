@@ -16,6 +16,7 @@ class PracticeControls extends StatelessWidget {
     required this.onSettings,
     required this.onSeek,
     this.positionListenable,
+    this.immersiveHud = false,
   });
 
   final PracticeSnapshot snap;
@@ -27,31 +28,26 @@ class PracticeControls extends StatelessWidget {
   /// When set, only the seek slider rebuilds at clock rate (not the whole strip).
   final PracticeClock? positionListenable;
 
+  /// D01 mockup: floating translucent HUD instead of solid bottom bar.
+  final bool immersiveHud;
+
   @override
   Widget build(BuildContext context) {
     final s = snap.settings;
-    final stage = PracticeStageTheme.of(visualFxEnabled: s.visualFxEnabled);
+    // Keep HUD chrome in sync with immersive page stage (deep charcoal).
+    final stage = PracticeStageTheme.of(
+      visualFxEnabled: s.visualFxEnabled || immersiveHud,
+    );
     final baseTheme = Theme.of(context);
     final segmentStyle = ButtonStyle(
       visualDensity: VisualDensity.compact,
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       textStyle: WidgetStatePropertyAll(
-        AppTheme.body(fontSize: 12, fontWeight: FontWeight.w600),
+        AppTheme.body(fontSize: 13, fontWeight: FontWeight.w700),
       ),
     );
 
-    return Theme(
-      data: stage.applyTo(baseTheme),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(12, 2, 12, 4),
-        decoration: BoxDecoration(
-          color: stage.panelBg,
-          border: Border(
-            top: BorderSide(color: stage.panelBorder, width: 1.4),
-          ),
-        ),
-        child: Column(
+    final strip = Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // Transport
@@ -165,71 +161,77 @@ class PracticeControls extends StatelessWidget {
                         : snap.endHangActive
                             ? '收束…'
                             : '考试中 · 不可拖动进度',
-                    style: AppTheme.body(fontSize: 11, color: stage.accent),
+                    style: AppTheme.body(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: stage.accent,
+                    ),
                   ),
                 ),
               ),
             const SizedBox(height: 4),
             // Mode + hand + 装饰特效（考试由 /exam 大厅进入，此处锁定）
-            Row(
+            // Wrap：窄窗 / immersive HUD 内边距下避免 RenderFlex overflow。
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: s.mode.isExam
-                      ? Container(
-                          height: 40,
-                          alignment: Alignment.centerLeft,
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          decoration: BoxDecoration(
-                            color: stage.accent.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(
-                              color: stage.accent.withValues(alpha: 0.45),
-                            ),
-                          ),
-                          child: Text(
-                            '考试中 · 规则已锁定',
-                            style: AppTheme.body(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                              color: stage.accent,
-                            ),
-                          ),
-                        )
-                      : SegmentedButton<PracticeMode>(
-                          style: segmentStyle,
-                          segments: const [
-                            ButtonSegment(
-                              value: PracticeMode.autoPlay,
-                              label: Text('自动'),
-                            ),
-                            ButtonSegment(
-                              value: PracticeMode.wait,
-                              label: Text('练习'),
-                            ),
-                          ],
-                          selected: {
-                            s.mode.isAutoPlay
-                                ? PracticeMode.autoPlay
-                                : PracticeMode.wait,
-                          },
-                          onSelectionChanged: (v) {
-                            final mode = v.first;
-                            if (mode.isAutoPlay) {
-                              onSettings(s.copyWith(
-                                mode: PracticeMode.autoPlay,
-                                guideAudio: true,
-                              ));
-                            } else {
-                              onSettings(s.copyWith(
-                                mode: PracticeMode.wait,
-                                guideAudio: false,
-                              ));
-                            }
-                          },
-                        ),
-                ),
-                if (!s.mode.isExam) ...[
-                  const SizedBox(width: 10),
+                if (s.mode.isExam)
+                  Container(
+                    height: 40,
+                    alignment: Alignment.centerLeft,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: stage.accent.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: stage.accent.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: Text(
+                      '考试中 · 规则已锁定',
+                      style: AppTheme.body(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: stage.accent,
+                      ),
+                    ),
+                  )
+                else
+                  SegmentedButton<PracticeMode>(
+                    style: segmentStyle,
+                    segments: const [
+                      ButtonSegment(
+                        value: PracticeMode.autoPlay,
+                        label: Text('自动'),
+                      ),
+                      ButtonSegment(
+                        value: PracticeMode.wait,
+                        label: Text('练习'),
+                      ),
+                    ],
+                    selected: {
+                      s.mode.isAutoPlay
+                          ? PracticeMode.autoPlay
+                          : PracticeMode.wait,
+                    },
+                    onSelectionChanged: (v) {
+                      final mode = v.first;
+                      if (mode.isAutoPlay) {
+                        onSettings(s.copyWith(
+                          mode: PracticeMode.autoPlay,
+                          guideAudio: true,
+                        ));
+                      } else {
+                        onSettings(s.copyWith(
+                          mode: PracticeMode.wait,
+                          guideAudio: false,
+                        ));
+                      }
+                    },
+                  ),
+                if (!s.mode.isExam)
                   SegmentedButton<Hand>(
                     style: segmentStyle,
                     segments: const [
@@ -253,8 +255,6 @@ class PracticeControls extends StatelessWidget {
                     onSelectionChanged: (v) =>
                         onSettings(s.copyWith(hand: v.first)),
                   ),
-                ],
-                const SizedBox(width: 8),
                 _OptionChip(
                   label: '装饰特效',
                   selected: s.visualFxEnabled,
@@ -297,8 +297,48 @@ class PracticeControls extends StatelessWidget {
                 ),
               ),
           ],
-        ),
-      ),
+        );
+
+    return Theme(
+      data: stage.applyTo(baseTheme),
+      child: immersiveHud
+          ? Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0x99080C12),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.22),
+                    ),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x55000000),
+                        blurRadius: 14,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 4, 10, 4),
+                    child: strip,
+                  ),
+                ),
+              ),
+            )
+          : Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(12, 2, 12, 4),
+              decoration: BoxDecoration(
+                color: stage.panelBg,
+                border: Border(
+                  top: BorderSide(color: stage.panelBorder, width: 1.4),
+                ),
+              ),
+              child: strip,
+            ),
     );
   }
 
@@ -329,11 +369,11 @@ class _OptionChip extends StatelessWidget {
       showCheckmark: false,
       visualDensity: VisualDensity.compact,
       labelStyle: AppTheme.body(
-        fontSize: 12,
-        fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+        fontSize: 13,
+        fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
         color: selected
             ? Theme.of(context).colorScheme.primary
-            : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.72),
+            : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.82),
       ),
       selectedColor: Theme.of(context).colorScheme.primaryContainer,
       backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,

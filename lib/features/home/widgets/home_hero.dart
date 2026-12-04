@@ -192,7 +192,7 @@ class _PrimaryCtaState extends State<_PrimaryCta> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   Icons.play_arrow_rounded,
                   color: AppColors.onAccent,
                   size: 22,

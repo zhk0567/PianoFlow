@@ -1,7 +1,7 @@
 # OMR audit index
 
-Generated: 2026-10-18 15:38
+Generated: 2026-12-05 12:46
 
 | id | kind | JSON≡XML | notes | warnings | promote |
 |----|------|----------|-------|----------|---------|
-| `radwimps_suzume` | formal | True | 428 | 3 | NO |
+| `merry_christmas_mr_lawrence` | omrDraft | True | 1571 | 4 | NO |

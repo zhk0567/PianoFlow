@@ -1,11 +1,11 @@
 # OMR audit — `everyday_world_oregairu`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:00
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\everyday_world_oregairu.pdf`
 - MusicXML: `assets\scores\musicxml\everyday_world_oregairu.musicxml`
 - JSON: `assets\scores\everyday_world_oregairu.json`
-- JSON ≡ reparse: **True** (2632/2632 notes)
+- JSON ≡ reparse: **True** (2442/2442 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 2 / 2
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 314 same-hand leap(s) ≥12 semitones (OMR risk)
+- 281 same-hand leap(s) ≥12 semitones (OMR risk)
+- 40 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
@@ -32,10 +33,8 @@
 - right leap 12st @ beat 16.000: 76→64
 - right leap 12st @ beat 31.500: 57→69
 - right leap 12st @ beat 34.000: 78→66
-- right leap 12st @ beat 35.000: 78→66
 - right leap 13st @ beat 42.000: 76→63
 - right leap 12st @ beat 46.000: 76→64
-- right leap 12st @ beat 47.000: 76→64
 - right leap 12st @ beat 60.000: 81→69
 - right leap 20st @ beat 62.000: 79→59
 - right leap 12st @ beat 62.500: 66→78
@@ -43,8 +42,6 @@
 - right leap 14st @ beat 64.500: 83→69
 - right leap 12st @ beat 64.500: 69→81
 - right leap 12st @ beat 64.750: 81→69
-- right leap 12st @ beat 65.000: 81→69
-- right leap 15st @ beat 67.000: 81→66
 - right leap 12st @ beat 67.000: 66→78
 - right leap 12st @ beat 67.500: 67→79
 - right leap 19st @ beat 68.500: 81→62
@@ -56,6 +53,10 @@
 - right leap 12st @ beat 83.000: 66→78
 - right leap 12st @ beat 83.750: 79→67
 - right leap 19st @ beat 84.500: 81→62
+- right leap 12st @ beat 84.500: 62→74
+- right leap 12st @ beat 87.500: 71→83
+- right leap 12st @ beat 88.000: 83→71
+- right leap 12st @ beat 88.500: 73→85
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

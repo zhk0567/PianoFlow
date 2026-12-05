@@ -1,11 +1,11 @@
 # OMR audit — `animenz_uchiage_hanabi`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 11:05
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\animenz_uchiage_hanabi.pdf`
 - MusicXML: `assets\scores\musicxml\animenz_uchiage_hanabi.musicxml`
 - JSON: `assets\scores\animenz_uchiage_hanabi.json`
-- JSON ≡ reparse: **True** (1901/1901 notes)
+- JSON ≡ reparse: **True** (1711/1711 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: -6 / -6
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 559 same-hand leap(s) ≥12 semitones (OMR risk)
-- 6 unusual duration value(s)
+- 525 same-hand leap(s) ≥12 semitones (OMR risk)
+- 40 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`

@@ -1,11 +1,11 @@
 # OMR audit — `animenz_akuma_no_ko`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 11:15
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\animenz_akuma_no_ko.pdf`
 - MusicXML: `assets\scores\musicxml\animenz_akuma_no_ko.musicxml`
 - JSON: `assets\scores\animenz_akuma_no_ko.json`
-- JSON ≡ reparse: **True** (2717/2717 notes)
+- JSON ≡ reparse: **True** (2626/2626 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 5 / 5
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 726 same-hand leap(s) ≥12 semitones (OMR risk)
-- 29 unusual duration value(s)
+- 703 same-hand leap(s) ≥12 semitones (OMR risk)
+- 40 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
@@ -50,13 +50,13 @@
 - right leap 24st @ beat 39.750: 93→69
 - right leap 12st @ beat 53.750: 66→78
 - right leap 12st @ beat 54.750: 81→69
-- right leap 12st @ beat 55.000: 81→69
-- right leap 15st @ beat 55.250: 81→66
 - right leap 12st @ beat 55.250: 66→78
 - right leap 17st @ beat 57.500: 83→66
 - right leap 12st @ beat 57.500: 66→78
 - right leap 13st @ beat 58.500: 86→73
 - right leap 12st @ beat 58.500: 73→85
+- right leap 16st @ beat 59.000: 85→69
+- right leap 15st @ beat 59.500: 81→66
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

@@ -14,25 +14,19 @@
 
 <p align="center">
   <img src="docs/media/01_home_practice.jpg" alt="练习首页" width="48%" />
-  <img src="docs/media/02_library.jpg" alt="曲库" width="48%" />
+  <img src="docs/media/03_practice_follow.jpg" alt="练习页（下落+琴键+五线谱）" width="48%" />
 </p>
 <p align="center">
-  <img src="docs/media/03_practice_follow.jpg" alt="跟弹练习" width="48%" />
-  <img src="docs/media/04_autoplay.jpg" alt="自动示范" width="48%" />
-</p>
-<p align="center">
-  <img src="docs/media/05_pitch_test.jpg" alt="音高识别测试" width="72%" />
+  <img src="docs/media/04_autoplay.jpg" alt="自动示范" width="72%" />
 </p>
 
 | 图 | 说明 |
 |----|------|
-| 练习首页 | 继续练 / 曲库入口；底部玻璃 Dock + 迷你播放 |
-| 曲库 | 难度·风格筛选；正式谱 / OMR 草稿诚实标注；封面墙 |
-| 跟弹练习 | 下落 + 88 键 + Verovio 谱；麦克风判定 |
-| 自动示范 | 钢琴采样示范，可切换左右手 |
-| 音高识别测试 | Basic Pitch 多音，门限与命中可视化 |
+| 练习首页 | 正在练 / 最近 / 收藏 / 今日一首；**底栏玻璃 Dock** + 迷你播放 |
+| 练习页 | 下落 + 88 键 + Verovio 五线谱一体；正式谱 / OMR 草稿诚实标注 |
+| 自动示范 | 钢琴采样按谱示范（可切跟弹 / 左右手） |
 
-> 截图可能略滞后于最新壳层 UI；以实机为准。
+> 截图为现行 Echo 奶油壳（2026-12-05）；曲库在底栏「曲库」Tab。以实机为准。
 
 ## 能做什么
 
@@ -45,8 +39,8 @@
 
 ## 曲库规模
 
-内置曲目（`assets/scores/catalog.json`，截至 **2026-12-04**）：**84 首**  
-其中正式谱 **28**、OMR 草稿 **54**、简化谱 **2**。用户自行导入不计入。
+内置曲目（`assets/scores/catalog.json`，截至 **2026-12-05**）：**85 首**  
+其中正式谱 **28**、OMR 草稿 **55**（PDF 草稿已全量 homr 重识）、简化谱 **2**。用户自行导入不计入。
 
 ## 怎么打开用
 

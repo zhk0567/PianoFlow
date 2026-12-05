@@ -8,6 +8,40 @@ import '../practice_constants.dart';
 import '../practice_models.dart';
 import '../practice_stage_theme.dart';
 
+/// Vertical span of a falling note relative to the hit line.
+///
+/// Before onset the full bar approaches from above. After onset the bar is
+/// **consumed at [hitY]** (bottom pinned) so it never scrolls under the keyboard
+/// while [PracticeSnapshot.highlightByHandAt] still lights the key for
+/// `[start, end)`.
+({double top, double bottom})? fallingNoteBarY({
+  required double positionBeats,
+  required double noteStart,
+  required double noteDuration,
+  required double hitY,
+  required double pixelsPerBeat,
+  double minApproachHeight = 14.0,
+  double maxBarHeight = double.infinity,
+}) {
+  if (noteDuration <= 0 || pixelsPerBeat <= 0) return null;
+  final end = noteStart + noteDuration;
+  if (positionBeats >= end) return null;
+
+  if (positionBeats < noteStart) {
+    final bottom = hitY - (noteStart - positionBeats) * pixelsPerBeat;
+    final barH = (noteDuration * pixelsPerBeat).clamp(
+      minApproachHeight,
+      maxBarHeight,
+    );
+    return (top: bottom - barH, bottom: bottom);
+  }
+
+  final remaining = end - positionBeats;
+  final barH = (remaining * pixelsPerBeat).clamp(0.0, maxBarHeight);
+  if (barH < 0.5) return null;
+  return (top: hitY - barH, bottom: hitY);
+}
+
 class FallingNotesLane extends StatelessWidget {
   const FallingNotesLane({
     super.key,
@@ -139,9 +173,21 @@ class _FallingNotesPainter extends CustomPainter {
       final cx = geometry.midiToCenterX(n.midi);
       if (cx == null) continue;
 
-      final barH = (n.duration * pixelsPerBeat).clamp(14.0, size.height * 2);
-      final bottom = hitY - (n.start - positionBeats) * pixelsPerBeat;
-      final top = bottom - barH;
+      // Pin/consume at the hit line after onset so the strip does not dive under
+      // the keys while the keyboard is still lit for [start, end).
+      final y = fallingNoteBarY(
+        positionBeats: positionBeats,
+        noteStart: n.start,
+        noteDuration: n.duration,
+        hitY: hitY,
+        pixelsPerBeat: pixelsPerBeat,
+        maxBarHeight: size.height * 2,
+      );
+      if (y == null) continue;
+      final top = y.top;
+      final bottom = y.bottom;
+      final barH = bottom - top;
+      if (barH < 0.5) continue;
       if (bottom < -8 || top > size.height + 8) continue;
 
       final barW = geometry.noteBarWidth(n.midi);

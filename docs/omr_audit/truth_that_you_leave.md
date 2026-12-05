@@ -1,11 +1,11 @@
 # OMR audit — `truth_that_you_leave`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 11:01
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\truth_that_you_leave.pdf`
 - MusicXML: `assets\scores\musicxml\truth_that_you_leave.musicxml`
 - JSON: `assets\scores\truth_that_you_leave.json`
-- JSON ≡ reparse: **True** (1397/1397 notes)
+- JSON ≡ reparse: **True** (1347/1347 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 0 / 0
 - Promote to formal? **NO** (automated audits never promote)
@@ -17,6 +17,7 @@
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
 - 278 same-hand leap(s) ≥12 semitones (OMR risk)
+- 24 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`

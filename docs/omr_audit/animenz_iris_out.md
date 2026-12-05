@@ -1,11 +1,11 @@
 # OMR audit — `animenz_iris_out`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:04
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\animenz_iris_out.pdf`
 - MusicXML: `assets\scores\musicxml\animenz_iris_out.musicxml`
 - JSON: `assets\scores\animenz_iris_out.json`
-- JSON ≡ reparse: **True** (2482/2482 notes)
+- JSON ≡ reparse: **True** (2418/2418 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 5 / 5
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,7 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 569 same-hand leap(s) ≥12 semitones (OMR risk)
+- 560 same-hand leap(s) ≥12 semitones (OMR risk)
 - 40 unusual duration value(s)
 
 ## MusicXML structure
@@ -53,10 +53,10 @@
 - right leap 15st @ beat 101.000: 88→73
 - right leap 12st @ beat 102.250: 87→75
 - right leap 12st @ beat 102.750: 87→75
-- right leap 12st @ beat 103.000: 87→75
 - right leap 14st @ beat 103.250: 87→73
 - right leap 12st @ beat 103.250: 73→85
 - right leap 14st @ beat 103.500: 85→71
+- right leap 12st @ beat 103.500: 71→83
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

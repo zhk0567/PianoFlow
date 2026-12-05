@@ -30,6 +30,7 @@ from omr_pipeline import (  # noqa: E402
     find_audiveris,
     preprocess_pdf_for_omr,
     run_omr,
+    sniff_notation_kind,
 )
 
 MANIFEST = REPO / "docs" / "papers" / "omr_bench" / "manifest.json"
@@ -183,8 +184,49 @@ def prepare_feed_pdf(pdf: Path, work: Path) -> Path:
         return clean
 
 
-def run_audiveris_one(score_id: str, pdf: Path, work: Path) -> dict:
+def _gate_western_omr(pdf: Path, work: Path, manifest_notation: str | None) -> dict | None:
+    """Return a skip/fail row if PDF is not western staff; else None to proceed."""
+    sniff = sniff_notation_kind(pdf)
+    (work / "notation_sniff.json").write_text(
+        json.dumps({"manifest_notation": manifest_notation, **sniff}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    kind = (manifest_notation or sniff.get("kind") or "unknown").strip()
+    # manifest 显式 jianpu 优先；否则用 sniff
+    if manifest_notation == "jianpu" or sniff.get("kind") == "jianpu":
+        return {
+            "export_ok": False,
+            "error": "notation=jianpu (western OMR out of scope)",
+            "failure_class": "out_of_scope_jianpu",
+            "notation": "jianpu",
+            "notation_evidence": sniff.get("evidence"),
+            "elapsed_s": 0.0,
+            "expected_fail": True,
+        }
+    if sniff.get("kind") == "unknown" and sniff.get("staffish_pages", 0) == 0:
+        # 无谱线：强制光栅后再喂引擎只会得到 No staffs / 伪 interline，提前切断
+        log(
+            f"[PianoFlow/omr_bench] refuse western OMR: sniff={sniff.get('evidence')}"
+        )
+        return {
+            "export_ok": False,
+            "error": f"no western staff detected ({sniff.get('evidence')})",
+            "failure_class": "no_western_staff",
+            "notation": kind if kind != "western_staff" else "unknown",
+            "notation_evidence": sniff.get("evidence"),
+            "elapsed_s": 0.0,
+            "expected_fail": True,
+        }
+    return None
+
+
+def run_audiveris_one(
+    score_id: str, pdf: Path, work: Path, *, manifest_notation: str | None = None
+) -> dict:
     t0 = time.time()
+    gated = _gate_western_omr(pdf, work, manifest_notation)
+    if gated is not None:
+        return {"engine": "audiveris", **gated}
     feed = prepare_feed_pdf(pdf, work)
     # Isolate from product _omr_work: use unique id prefix
     bench_id = f"bench_{score_id}"
@@ -195,6 +237,7 @@ def run_audiveris_one(score_id: str, pdf: Path, work: Path) -> dict:
             "engine": "audiveris",
             "export_ok": False,
             "error": str(e),
+            "failure_class": "engine_error",
             "elapsed_s": round(time.time() - t0, 1),
         }
     elapsed = round(time.time() - t0, 1)
@@ -203,6 +246,7 @@ def run_audiveris_one(score_id: str, pdf: Path, work: Path) -> dict:
             "engine": "audiveris",
             "export_ok": False,
             "error": "no draft MusicXML",
+            "failure_class": "export_empty",
             "elapsed_s": elapsed,
         }
     dest = work / f"audiveris{draft.suffix.lower()}"
@@ -242,14 +286,20 @@ def _homr_cmd(input_path: Path) -> list[str] | None:
     return None
 
 
-def run_homr_one(score_id: str, pdf: Path, work: Path) -> dict:
+def run_homr_one(
+    score_id: str, pdf: Path, work: Path, *, manifest_notation: str | None = None
+) -> dict:
     t0 = time.time()
+    gated = _gate_western_omr(pdf, work, manifest_notation)
+    if gated is not None:
+        return {"engine": "homr", **gated}
     cmd = _homr_cmd(pdf)
     if cmd is None:
         return {
             "engine": "homr",
             "export_ok": False,
             "error": "homr not available (need py3.12 module or uvx)",
+            "failure_class": "engine_unavailable",
             "elapsed_s": 0.0,
         }
 
@@ -316,11 +366,14 @@ def run_homr_one(score_id: str, pdf: Path, work: Path) -> dict:
     }
 
 
-def run_smt_one(_score_id: str, _pdf: Path, _work: Path) -> dict:
+def run_smt_one(
+    _score_id: str, _pdf: Path, _work: Path, *, manifest_notation: str | None = None
+) -> dict:
     return {
         "engine": "smt",
         "export_ok": False,
         "error": "stub: bekern→MusicXML bridge not wired yet",
+        "failure_class": "stub",
         "elapsed_s": 0.0,
     }
 
@@ -340,19 +393,21 @@ def write_summary_md(run_dir: Path, report: dict) -> None:
         f"- engines: `{', '.join(report['engines'])}`",
         f"- policy: omrDraft only / no catalog import",
         "",
-        "| score | tier | engine | export_ok | measures | notes | seconds | error |",
-        "|-------|------|--------|-----------|----------|-------|---------|-------|",
+        "| score | tier | notation | engine | export_ok | measures | notes | seconds | failure_class | error |",
+        "|-------|------|----------|--------|-----------|----------|-------|---------|---------------|-------|",
     ]
     for row in report["rows"]:
         lines.append(
-            "| {score_id} | {tier} | {engine} | {export_ok} | {n_measures} | {n_notes} | {elapsed_s} | {error} |".format(
+            "| {score_id} | {tier} | {notation} | {engine} | {export_ok} | {n_measures} | {n_notes} | {elapsed_s} | {failure_class} | {error} |".format(
                 score_id=row.get("score_id", ""),
                 tier=row.get("tier", ""),
+                notation=row.get("notation") or row.get("manifest_notation") or "",
                 engine=row.get("engine", ""),
                 export_ok=row.get("export_ok"),
                 n_measures=row.get("n_measures", ""),
                 n_notes=row.get("n_notes", ""),
                 elapsed_s=row.get("elapsed_s", ""),
+                failure_class=row.get("failure_class") or "",
                 error=(row.get("error") or "")[:80].replace("|", "/"),
             )
         )
@@ -371,7 +426,12 @@ def main() -> int:
     ap.add_argument(
         "--ids",
         default="",
-        help="comma score ids; empty = all in manifest",
+        help="comma score ids; empty = western_staff tiers only (excludes out_of_scope)",
+    )
+    ap.add_argument(
+        "--include-oos",
+        action="store_true",
+        help="also run out_of_scope / jianpu negative cases",
     )
     args = ap.parse_args()
 
@@ -388,6 +448,12 @@ def main() -> int:
         if missing:
             log(f"unknown ids: {sorted(missing)}")
             return 1
+    elif not args.include_oos:
+        scores = [
+            s
+            for s in scores
+            if s.get("tier") != "out_of_scope" and s.get("notation") != "jianpu"
+        ]
 
     engines = [e.strip() for e in args.engines.split(",") if e.strip()]
     for e in engines:
@@ -399,7 +465,10 @@ def main() -> int:
     for s in scores:
         p = resolve_pdf(s["pdf"])
         exists = p.is_file()
-        log(f"PDF {s['id']}: {'OK' if exists else 'MISSING'} ({s['pdf']})")
+        log(
+            f"PDF {s['id']}: {'OK' if exists else 'MISSING'} "
+            f"notation={s.get('notation','?')} tier={s.get('tier')} ({s['pdf']})"
+        )
         if not exists:
             pdf_ok = False
     if args.dry_run:
@@ -420,6 +489,7 @@ def main() -> int:
         "probe": probe_engines(),
         "rows": rows,
         "policy": "omrDraft only; no formal; no catalog import",
+        "manifest_version": manifest.get("version"),
     }
 
     for s in scores:
@@ -431,10 +501,11 @@ def main() -> int:
         for eng in engines:
             log(f"=== {sid} / {eng} ===")
             fn = ENGINES[eng]
-            result = fn(sid, pdf, work)
+            result = fn(sid, pdf, work, manifest_notation=s.get("notation"))
             row = {
                 "score_id": sid,
                 "tier": s.get("tier"),
+                "manifest_notation": s.get("notation"),
                 **result,
             }
             rows.append(row)

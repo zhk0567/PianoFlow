@@ -1,11 +1,11 @@
 # OMR audit — `kexi_mei_ruguo`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 11:57
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\kexi_mei_ruguo.pdf`
 - MusicXML: `assets\scores\musicxml\kexi_mei_ruguo.musicxml`
 - JSON: `assets\scores\kexi_mei_ruguo.json`
-- JSON ≡ reparse: **True** (2200/2200 notes)
+- JSON ≡ reparse: **True** (2074/2074 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 0 / 0
 - Promote to formal? **NO** (automated audits never promote)
@@ -18,8 +18,8 @@
 - MusicXML has no <key>/fifths — OMR often drops key signature
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
 - clef-octave-change present {'1': 1} — verify concert pitch vs notation (do not double-apply in JSON)
-- 582 same-hand leap(s) ≥12 semitones (OMR risk)
-- 16 unusual duration value(s)
+- 548 same-hand leap(s) ≥12 semitones (OMR risk)
+- 40 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None), ('G', '2', '1')]`
@@ -43,7 +43,6 @@
 - right leap 12st @ beat 75.750: 62→74
 - right leap 24st @ beat 78.250: 79→55
 - right leap 12st @ beat 79.750: 64→52
-- right leap 12st @ beat 79.750: 52→64
 - right leap 12st @ beat 88.250: 57→69
 - right leap 13st @ beat 101.750: 77→64
 - right leap 16st @ beat 102.250: 76→60
@@ -58,7 +57,8 @@
 - right leap 12st @ beat 124.750: 57→69
 - right leap 12st @ beat 130.250: 72→60
 - right leap 12st @ beat 157.750: 81→69
-- right leap 12st @ beat 176.750: 72→60
+- right leap 12st @ beat 177.500: 74→62
+- right leap 14st @ beat 177.750: 74→60
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

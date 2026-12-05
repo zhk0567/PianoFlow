@@ -1,13 +1,13 @@
 # OMR audit — `sawano_call_of_silence`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 10:24
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\sawano_call_of_silence.pdf`
 - MusicXML: `assets\scores\musicxml\sawano_call_of_silence.musicxml`
 - JSON: `assets\scores\sawano_call_of_silence.json`
-- JSON ≡ reparse: **True** (603/603 notes)
-- BPM JSON/parse: 60 / 60
-- keySignature JSON/parse: 0 / 0
+- JSON ≡ reparse: **True** (1751/1751 notes)
+- BPM JSON/parse: 60 / 100
+- keySignature JSON/parse: 3 / 3
 - Promote to formal? **NO** (automated audits never promote)
 
 ## Issues
@@ -15,47 +15,48 @@
 
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
-- 122 same-hand leap(s) ≥12 semitones (OMR risk)
-- 30 unusual duration value(s)
+- MusicXML has no tempo; parser default bpm=100 (JSON bpm=60) — practice tempo may be a catalog default
+- 435 same-hand leap(s) ≥12 semitones (OMR risk)
+- 40 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
 - has_key: True
-- has_tempo: True
+- has_tempo: False
 - octave_changes: `{}`
-- times: `{"('4', '4')": 1}`
+- times: `{"('4', '4')": 3, "('2', '4')": 3}`
 
 ## Same-hand leaps ≥12st
-- right leap 13st @ beat 28.000: 77→64
-- right leap 12st @ beat 85.500: 88→76
-- right leap 12st @ beat 111.000: 76→88
-- right leap 14st @ beat 111.500: 88→74
-- right leap 12st @ beat 111.500: 74→86
-- right leap 12st @ beat 112.000: 86→74
-- right leap 12st @ beat 112.000: 74→86
-- right leap 14st @ beat 112.250: 86→72
-- right leap 12st @ beat 112.250: 72→84
-- right leap 12st @ beat 112.500: 84→72
-- right leap 12st @ beat 112.500: 72→84
-- right leap 12st @ beat 112.750: 79→91
-- right leap 19st @ beat 113.000: 91→72
-- right leap 12st @ beat 113.000: 72→84
-- right leap 13st @ beat 113.500: 84→71
-- right leap 12st @ beat 113.500: 71→83
-- right leap 12st @ beat 113.750: 72→84
-- right leap 12st @ beat 116.000: 84→72
-- right leap 12st @ beat 116.000: 72→84
-- right leap 12st @ beat 117.500: 76→88
-- right leap 14st @ beat 117.750: 88→74
-- right leap 12st @ beat 117.750: 74→86
-- right leap 12st @ beat 120.000: 86→74
-- right leap 12st @ beat 120.000: 74→86
-- right leap 14st @ beat 120.250: 86→72
-- right leap 12st @ beat 120.250: 72→84
-- right leap 19st @ beat 120.500: 84→65
-- right leap 14st @ beat 120.500: 65→79
-- right leap 12st @ beat 120.750: 76→88
-- right leap 14st @ beat 121.000: 88→74
+- right leap 12st @ beat 4.000: 80→68
+- right leap 12st @ beat 7.000: 78→90
+- right leap 24st @ beat 8.000: 90→66
+- right leap 12st @ beat 14.000: 69→81
+- right leap 17st @ beat 15.000: 93→76
+- right leap 12st @ beat 15.000: 76→88
+- right leap 22st @ beat 15.333: 88→66
+- right leap 12st @ beat 15.333: 66→78
+- right leap 12st @ beat 15.833: 69→81
+- right leap 17st @ beat 20.000: 85→68
+- right leap 12st @ beat 20.000: 68→80
+- right leap 12st @ beat 20.500: 69→81
+- right leap 14st @ beat 22.000: 83→69
+- right leap 12st @ beat 27.500: 73→85
+- right leap 17st @ beat 28.000: 85→68
+- right leap 12st @ beat 28.000: 68→80
+- right leap 12st @ beat 28.500: 69→81
+- right leap 12st @ beat 33.000: 76→64
+- right leap 22st @ beat 38.000: 76→54
+- right leap 12st @ beat 49.000: 68→56
+- right leap 16st @ beat 56.500: 56→40
+- right leap 12st @ beat 56.500: 40→52
+- right leap 17st @ beat 56.750: 52→35
+- right leap 12st @ beat 58.750: 49→37
+- right leap 13st @ beat 63.000: 44→57
+- right leap 14st @ beat 71.000: 66→80
+- right leap 12st @ beat 71.250: 80→68
+- right leap 12st @ beat 72.000: 80→68
+- right leap 12st @ beat 74.000: 81→69
+- right leap 12st @ beat 76.000: 83→71
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

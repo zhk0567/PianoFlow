@@ -1,11 +1,11 @@
 # OMR audit — `ye_de_gang_qin_qu_5`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 10:27
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\ye_de_gang_qin_qu_5.pdf`
 - MusicXML: `assets\scores\musicxml\ye_de_gang_qin_qu_5.musicxml`
 - JSON: `assets\scores\ye_de_gang_qin_qu_5.json`
-- JSON ≡ reparse: **True** (255/255 notes)
+- JSON ≡ reparse: **True** (254/254 notes)
 - BPM JSON/parse: 120 / 100
 - keySignature JSON/parse: -3 / -3
 - Promote to formal? **NO** (automated audits never promote)

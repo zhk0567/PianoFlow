@@ -15,7 +15,6 @@ import '../features/home/profile_tab.dart';
 import '../features/practice/practice_page.dart';
 import '../features/profile/pitch_test_page.dart';
 import '../features/profile/settings_page.dart';
-import '../features/profile/visual_worlds_page.dart';
 import '../features/sandbox/sandbox_page.dart';
 import '../features/workshop/workshop_note_editor_page.dart';
 import '../features/workshop/workshop_page.dart';
@@ -163,10 +162,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings',
         builder: (context, state) => const SettingsPage(),
-      ),
-      GoRoute(
-        path: '/visual-worlds',
-        builder: (context, state) => const VisualWorldsPage(),
       ),
     ],
   );

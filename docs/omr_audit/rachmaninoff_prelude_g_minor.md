@@ -1,11 +1,11 @@
 # OMR audit — `rachmaninoff_prelude_g_minor`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:02
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\rachmaninoff_prelude_g_minor.pdf`
 - MusicXML: `assets\scores\musicxml\rachmaninoff_prelude_g_minor.musicxml`
 - JSON: `assets\scores\rachmaninoff_prelude_g_minor.json`
-- JSON ≡ reparse: **True** (2292/2292 notes)
+- JSON ≡ reparse: **True** (2283/2283 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: -2 / -2
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 569 same-hand leap(s) ≥12 semitones (OMR risk)
-- 10 unusual duration value(s)
+- 563 same-hand leap(s) ≥12 semitones (OMR risk)
+- 11 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`

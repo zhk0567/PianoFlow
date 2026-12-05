@@ -1,11 +1,11 @@
 # OMR audit — `chopin_nocturne_accordion`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:37
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\chopin_nocturne_accordion.pdf`
 - MusicXML: `assets\scores\musicxml\chopin_nocturne_accordion.musicxml`
 - JSON: `assets\scores\chopin_nocturne_accordion.json`
-- JSON ≡ reparse: **True** (815/815 notes)
+- JSON ≡ reparse: **True** (717/717 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: -3 / -3
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 189 same-hand leap(s) ≥12 semitones (OMR risk)
-- 1 unusual duration value(s)
+- 177 same-hand leap(s) ≥12 semitones (OMR risk)
+- 6 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`

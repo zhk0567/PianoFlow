@@ -63,6 +63,15 @@ abstract final class PracticeConstants {
   /// pluck; ~1.6s keeps the body while the end still fades out.
   static const noteDecayTau = 1.6;
 
+  /// Score-note damper release after written duration (into a rest / next
+  /// silence). Hard [AudioPlayer.pause] at the exact end cut the body like a
+  /// switch; ~180ms ease-out bleeds slightly into the rest like lifting keys.
+  static const noteReleaseFadeMs = 180;
+
+  /// Volume steps during [noteReleaseFadeMs] (kept small — Windows method
+  /// channel; fade runs off the note voice pump so attacks stay responsive).
+  static const noteReleaseFadeSteps = 5;
+
   /// Pitch-based stereo width (−1…+1 scale factor). Real piano: bass left,
   /// treble right. Combined with [handBalanceLeft]/[handBalanceRight].
   static const pitchPanAmount = 0.55;

@@ -107,6 +107,9 @@ third_party/nuget/
 # Local bulk archive (moved dead third_party / large leftovers)
 _archive/
 
+# Audiveris installer blob (keep extracted SourceDir tree only)
+third_party/omr/*.msi
+
 # Native Android client build cache (clients/android)
 clients/android/.gradle/
 clients/android/**/build/

@@ -1,11 +1,11 @@
 # OMR audit — `animenz_dango_daikazoku`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 11:50
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\animenz_dango_daikazoku.pdf`
 - MusicXML: `assets\scores\musicxml\animenz_dango_daikazoku.musicxml`
 - JSON: `assets\scores\animenz_dango_daikazoku.json`
-- JSON ≡ reparse: **True** (1279/1279 notes)
+- JSON ≡ reparse: **True** (1211/1211 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: -4 / -4
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 314 same-hand leap(s) ≥12 semitones (OMR risk)
+- 293 same-hand leap(s) ≥12 semitones (OMR risk)
+- 10 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
@@ -32,8 +33,6 @@
 - right leap 12st @ beat 3.000: 68→80
 - right leap 19st @ beat 6.000: 92→73
 - right leap 12st @ beat 6.000: 73→85
-- right leap 12st @ beat 8.000: 85→73
-- right leap 12st @ beat 8.000: 73→85
 - right leap 12st @ beat 24.000: 87→75
 - right leap 12st @ beat 26.000: 84→72
 - right leap 20st @ beat 42.000: 80→60
@@ -56,6 +55,8 @@
 - right leap 15st @ beat 56.000: 87→72
 - right leap 12st @ beat 58.000: 84→72
 - right leap 12st @ beat 60.000: 82→70
+- right leap 14st @ beat 61.000: 82→68
+- right leap 12st @ beat 61.000: 68→80
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

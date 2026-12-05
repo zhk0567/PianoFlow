@@ -1,11 +1,11 @@
 # OMR audit — `utada_one_last_kiss`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 11:10
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\utada_one_last_kiss.pdf`
 - MusicXML: `assets\scores\musicxml\utada_one_last_kiss.musicxml`
 - JSON: `assets\scores\utada_one_last_kiss.json`
-- JSON ≡ reparse: **True** (2891/2891 notes)
+- JSON ≡ reparse: **True** (2631/2631 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 5 / 5
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 656 same-hand leap(s) ≥12 semitones (OMR risk)
+- 643 same-hand leap(s) ≥12 semitones (OMR risk)
+- 33 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('C', '2', None), ('F', '4', None), ('G', '2', None)]`

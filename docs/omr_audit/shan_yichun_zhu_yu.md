@@ -1,11 +1,11 @@
 # OMR audit — `shan_yichun_zhu_yu`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:31
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\shan_yichun_zhu_yu.pdf`
 - MusicXML: `assets\scores\musicxml\shan_yichun_zhu_yu.musicxml`
 - JSON: `assets\scores\shan_yichun_zhu_yu.json`
-- JSON ≡ reparse: **True** (1669/1669 notes)
+- JSON ≡ reparse: **True** (1650/1650 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: -1 / -1
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 409 same-hand leap(s) ≥12 semitones (OMR risk)
+- 403 same-hand leap(s) ≥12 semitones (OMR risk)
+- 5 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
@@ -54,8 +55,8 @@
 - right leap 13st @ beat 75.500: 82→69
 - right leap 12st @ beat 76.250: 67→79
 - right leap 12st @ beat 77.750: 66→78
-- right leap 12st @ beat 78.000: 78→66
-- right leap 12st @ beat 78.000: 66→78
+- right leap 12st @ beat 78.500: 74→86
+- right leap 17st @ beat 79.500: 86→69
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

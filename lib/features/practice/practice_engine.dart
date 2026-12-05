@@ -542,11 +542,11 @@ class PracticeController extends Notifier<PracticeSnapshot> {
       _audio.alignMetronomeToPosition(pos);
       _audio.setMetronome(state.settings.metronome);
       _audio.setTransportPlaying(true);
-      if (auto) {
-        _playGuideAt(pos);
-      } else {
-        _armGuideThrough(pos);
-      }
+      // Autoplay must NOT _playGuideAt(pos) here: that re-strikes every onset
+      // with start≤pos (pause→play "轰" of many keys). Arm past onsets; the
+      // ticker + _scheduleGuide fire only newly crossed heads. Seek-while-
+      // playing still uses _armGuideBefore + _playGuideAt for the scrub head.
+      _armGuideThrough(pos);
     });
   }
 
@@ -644,6 +644,15 @@ class PracticeController extends Notifier<PracticeSnapshot> {
       if (auto) {
         _armGuideBefore(target);
         _playGuideAt(target);
+      } else {
+        _armGuideThrough(target);
+      }
+    } else {
+      // Scrub while paused clears _audioFired above. Arm past onsets so the
+      // next play() → _armGuideThrough cannot be skipped and still dump the
+      // whole piece if a future path calls _playGuideAt without arming.
+      if (auto) {
+        _armGuideBefore(target);
       } else {
         _armGuideThrough(target);
       }

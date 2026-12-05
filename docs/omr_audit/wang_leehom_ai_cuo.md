@@ -1,11 +1,11 @@
 # OMR audit — `wang_leehom_ai_cuo`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:29
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\wang_leehom_ai_cuo.pdf`
 - MusicXML: `assets\scores\musicxml\wang_leehom_ai_cuo.musicxml`
 - JSON: `assets\scores\wang_leehom_ai_cuo.json`
-- JSON ≡ reparse: **True** (2062/2062 notes)
+- JSON ≡ reparse: **True** (1964/1964 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 4 / 4
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 363 same-hand leap(s) ≥12 semitones (OMR risk)
-- 2 unusual duration value(s)
+- 336 same-hand leap(s) ≥12 semitones (OMR risk)
+- 10 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '3', None), ('F', '4', None), ('G', '2', None)]`

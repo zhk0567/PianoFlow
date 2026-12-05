@@ -110,6 +110,11 @@ class ScoreAudioPlayer {
   /// replaces the previous release.
   final Map<int, Timer> _releaseTimers = {};
 
+  /// Last audible fader level per MIDI (from [_retrigger]). Restored after a
+  /// release fade so a near-zero fader cannot stick and mute the next strike
+  /// (see 2026-09-28 evolution: volume-0 on release).
+  final Map<int, double> _noteStrikeLevel = {};
+
   final _position = StreamController<double>.broadcast();
   final _playingCtrl = StreamController<bool>.broadcast();
   final _metroTicks = StreamController<MetronomeTick>.broadcast();
@@ -587,6 +592,9 @@ class ScoreAudioPlayer {
   ///
   /// [durationBeats] is the note's own value at [bpm] (already including
   /// speed). Keyboard taps stay on [playOneShot] and are not cut to a bar.
+  ///
+  /// Release uses a short damper fade into the rest — not a hard pause at the
+  /// written end (that sounded like the note was switched off).
   void playScoreNote(
     int midi, {
     required double durationBeats,
@@ -614,8 +622,9 @@ class ScoreAudioPlayer {
         final player = _notePlayers[m];
         if (player == null) return;
         _livePlayers.remove(player);
-        _voices.enqueue(
-          () => _pauseIfCurrent(player, midi: m, gen: gen, epoch: epoch),
+        // Fade off the voice pump so a rest does not stall later attacks.
+        unawaited(
+          _fadeReleaseThenPause(player, midi: m, gen: gen, epoch: epoch),
         );
       },
     );
@@ -762,6 +771,51 @@ class ScoreAudioPlayer {
     await _pauseQuiet(player);
   }
 
+  /// Damper-like release at written end: ease volume down, pause, then restore
+  /// the strike fader while paused so the next attack is not stuck quiet.
+  Future<void> _fadeReleaseThenPause(
+    AudioPlayer player, {
+    required int midi,
+    required int gen,
+    required int epoch,
+  }) async {
+    bool stale() =>
+        _voiceEpoch != epoch || _noteRetriggerGen[midi] != gen;
+
+    final steps = PracticeConstants.noteReleaseFadeSteps < 1
+        ? 1
+        : PracticeConstants.noteReleaseFadeSteps;
+    final stepMs =
+        (PracticeConstants.noteReleaseFadeMs / steps).round().clamp(1, 80);
+    final startVol = player.volume.clamp(0.05, 1.0);
+    try {
+      for (var i = 1; i <= steps; i++) {
+        if (stale()) return;
+        final t = i / steps;
+        // Ease-out: keep body briefly, then drop into the rest.
+        final eased = (1.0 - t) * (1.0 - t);
+        // Never park at 0 while still playing — sticky zero mutes the next hit.
+        final v = (startVol * eased).clamp(0.04, 1.0);
+        await player.setVolume(v);
+        if (i < steps) {
+          await Future<void>.delayed(Duration(milliseconds: stepMs));
+        }
+      }
+    } catch (e) {
+      pianoFlowLog('Audio', 'release fade failed: $e');
+    }
+    if (stale()) return;
+    await _pauseQuiet(player);
+    if (stale()) return;
+    final restore =
+        _noteStrikeLevel[midi] ?? _playerLevel(_masterVolume);
+    try {
+      await player.setVolume(restore.clamp(0.0, 1.0));
+    } catch (e) {
+      pianoFlowLog('Audio', 'release fader restore failed: $e');
+    }
+  }
+
   /// Replay a preloaded source without calling [AudioPlayer.setSource].
   ///
   /// Windows `audioplayers`: posting setBalance/setVolume/seek/resume for every
@@ -808,6 +862,9 @@ class ScoreAudioPlayer {
           await player.setBalance(balance);
         }
         await player.setVolume(volume);
+        if (midi >= PracticeConstants.midiMin) {
+          _noteStrikeLevel[midi] = volume;
+        }
       } catch (e) {
         pianoFlowLog('Audio', 'tone level failed: $e');
       }

@@ -1,11 +1,11 @@
 # OMR audit — `are_you_lost`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:20
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\are_you_lost.pdf`
 - MusicXML: `assets\scores\musicxml\are_you_lost.musicxml`
 - JSON: `assets\scores\are_you_lost.json`
-- JSON ≡ reparse: **True** (1142/1142 notes)
+- JSON ≡ reparse: **True** (1075/1075 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 1 / 1
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,7 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 239 same-hand leap(s) ≥12 semitones (OMR risk)
+- 210 same-hand leap(s) ≥12 semitones (OMR risk)
 - 40 unusual duration value(s)
 
 ## MusicXML structure

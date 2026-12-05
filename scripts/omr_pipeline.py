@@ -9,6 +9,7 @@ Never promotes to formal. Output is always omr_draft under _omr_work/<id>/.
 """
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,10 @@ from xml.etree import ElementTree as ET
 
 import fitz
 from PIL import Image
+
+# 简谱调号常见写法：1=C / 1 = G 等。西文五线谱 OMR（Audiveris/homr）不支持。
+_JIANPU_KEY_RE = re.compile(r"(?<!\d)1\s*=\s*[A-Ga-g](?:\s*[#b♯♭])?")
+_JIANPU_HINT_RE = re.compile(r"(简谱|numbered\s*notation|jianpu)", re.IGNORECASE)
 
 REPO = Path(__file__).resolve().parent.parent
 PDF_DIR = REPO / "third_party/scores_pdf"
@@ -45,6 +50,9 @@ def find_audiveris(preferred: str | Path | None = None) -> Path | None:
 
 
 def _page_has_staves(pix: fitz.Pixmap) -> bool:
+    """Heuristic staff-line rows. Threshold 200 (not 180): light-gray scan PDFs
+    (e.g. merry_christmas_mr_lawrence) still hit; jianpu image PDFs stay near 0.
+    """
     img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples).convert("L")
     w, h = img.size
     target_w = 900
@@ -58,7 +66,7 @@ def _page_has_staves(pix: fitz.Pixmap) -> bool:
         run = 0
         best = 0
         for x in range(w):
-            if px[x, y] < 180:
+            if px[x, y] < 200:
                 run += 1
                 best = max(best, run)
             else:
@@ -66,6 +74,132 @@ def _page_has_staves(pix: fitz.Pixmap) -> bool:
         if best >= w * 0.28:
             dark_rows += 1
     return dark_rows >= 12
+
+
+def _ocr_first_page_text(pdf: Path) -> str:
+    """Best-effort OCR for image-only PDFs (jianpu often has no text layer)."""
+    try:
+        from rapidocr_onnxruntime import RapidOCR  # type: ignore
+    except Exception:
+        try:
+            from rapidocr import RapidOCR  # type: ignore
+        except Exception:
+            return ""
+    try:
+        doc = fitz.open(pdf)
+        page = doc[0]
+        pix = page.get_pixmap(matrix=fitz.Matrix(2.0, 2.0), alpha=False)
+        doc.close()
+        img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        import numpy as np
+
+        engine = RapidOCR()
+        result = engine(np.array(img))
+        # rapidocr variants: (boxes, texts, scores) or object
+        if result is None:
+            return ""
+        if isinstance(result, tuple) and len(result) >= 1:
+            payload = result[0]
+            if not payload:
+                return ""
+            parts = []
+            for item in payload:
+                if isinstance(item, (list, tuple)) and len(item) >= 2:
+                    parts.append(str(item[1]))
+                else:
+                    parts.append(str(item))
+            return "\n".join(parts)
+        return str(result)
+    except Exception as e:  # noqa: BLE001
+        print(f"[PianoFlow/omr] OCR sniff skipped: {e}", flush=True)
+        return ""
+
+
+def sniff_notation_kind(pdf: Path, *, max_pages: int = 3) -> dict:
+    """Heuristic notation sniff for gating western OMR engines.
+
+    Returns dict with keys:
+      kind: western_staff | jianpu | unknown
+      evidence: short reason string
+      text_chars: extracted text length
+    """
+    path = Path(pdf)
+    if not path.is_file():
+        return {"kind": "unknown", "evidence": "pdf missing", "text_chars": 0}
+    try:
+        doc = fitz.open(path)
+    except Exception as e:  # noqa: BLE001
+        return {"kind": "unknown", "evidence": f"open failed: {e}", "text_chars": 0}
+
+    texts: list[str] = []
+    staffish_pages = 0
+    checked = 0
+    try:
+        for i in range(min(len(doc), max_pages)):
+            page = doc[i]
+            t = page.get_text("text") or ""
+            texts.append(t)
+            zoom = _render_zoom_for_page(page, dpi=150, max_pixels=6_000_000)
+            pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
+            checked += 1
+            if _page_has_staves(pix):
+                staffish_pages += 1
+    finally:
+        doc.close()
+
+    blob = "\n".join(texts)
+    text_chars = len(blob.strip())
+    if _JIANPU_HINT_RE.search(blob) or _JIANPU_KEY_RE.search(blob):
+        return {
+            "kind": "jianpu",
+            "evidence": "text has jianpu key/hint (e.g. 1=C)",
+            "text_chars": text_chars,
+            "staffish_pages": staffish_pages,
+            "pages_checked": checked,
+        }
+    if staffish_pages > 0:
+        return {
+            "kind": "western_staff",
+            "evidence": f"staff-like rows on {staffish_pages}/{checked} pages",
+            "text_chars": text_chars,
+            "staffish_pages": staffish_pages,
+            "pages_checked": checked,
+        }
+
+    # 无谱线 + 无/少文字层：对首页做 OCR，识别 1=C 等简谱调号
+    if staffish_pages == 0:
+        ocr_text = _ocr_first_page_text(path)
+        if ocr_text:
+            text_chars = max(text_chars, len(ocr_text.strip()))
+            if _JIANPU_HINT_RE.search(ocr_text) or _JIANPU_KEY_RE.search(ocr_text):
+                return {
+                    "kind": "jianpu",
+                    "evidence": "OCR has jianpu key/hint (e.g. 1=C)",
+                    "text_chars": text_chars,
+                    "staffish_pages": 0,
+                    "pages_checked": checked,
+                    "ocr": True,
+                }
+
+    if text_chars == 0 and staffish_pages == 0:
+        return {
+            "kind": "unknown",
+            "evidence": "no text layer and no staff-like rows",
+            "text_chars": 0,
+            "staffish_pages": 0,
+            "pages_checked": checked,
+        }
+    return {
+        "kind": "unknown",
+        "evidence": "no jianpu marker; no staff-like rows",
+        "text_chars": text_chars,
+        "staffish_pages": staffish_pages,
+        "pages_checked": checked,
+    }
+
+
+class NotationOutOfScopeError(RuntimeError):
+    """Raised when PDF is not western staff and western OMR must not pretend to work."""
 
 
 def _render_zoom_for_page(page: fitz.Page, dpi: int = 300, max_pixels: int = 18_000_000) -> float:
@@ -265,12 +399,36 @@ def run_omr(
     src_copy = work / "source.pdf"
     shutil.copy2(pdf, src_copy)
 
+    notation = sniff_notation_kind(src_copy)
+    print(
+        f"  [PianoFlow/omr] notation sniff: kind={notation.get('kind')} "
+        f"evidence={notation.get('evidence')}",
+        flush=True,
+    )
+    if notation.get("kind") == "jianpu":
+        print(
+            "  [PianoFlow/omr] FAIL: PDF is jianpu (numbered notation); "
+            "Audiveris/homr are western-staff only — refusing raw-PDF fallback",
+            flush=True,
+        )
+        return None
+
     clean = work / "source_staff300.pdf"
     try:
         kept, total = preprocess_pdf_for_omr(src_copy, clean, dpi=300)
         print(f"  preprocess: kept {kept}/{total} staff pages @300dpi", flush=True)
         feed = clean
     except Exception as e:
+        # 无谱线页时再嗅探一次：避免把简谱/非谱硬塞给 Audiveris 得到「No regularly spaced lines」
+        again = sniff_notation_kind(src_copy)
+        if again.get("kind") == "jianpu" or again.get("staffish_pages", 0) == 0:
+            print(
+                f"  [PianoFlow/omr] preprocess failed ({e}); "
+                f"notation={again.get('kind')} staffish={again.get('staffish_pages')} "
+                "— skip raw-PDF fallback",
+                flush=True,
+            )
+            return None
         print(f"  preprocess fallback (raw PDF): {e}", flush=True)
         feed = src_copy
 

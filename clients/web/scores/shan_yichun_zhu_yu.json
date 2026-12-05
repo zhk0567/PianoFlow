@@ -1757,7 +1757,7 @@
     {
       "midi": 69,
       "start": 58.0,
-      "duration": 0.25,
+      "duration": 0.75,
       "hand": "right"
     },
     {
@@ -1765,12 +1765,6 @@
       "start": 58.25,
       "duration": 0.5,
       "hand": "left"
-    },
-    {
-      "midi": 69,
-      "start": 58.25,
-      "duration": 0.5,
-      "hand": "right"
     },
     {
       "midi": 50,
@@ -2243,18 +2237,12 @@
     {
       "midi": 48,
       "start": 75.0,
-      "duration": 0.25,
+      "duration": 0.5,
       "hand": "left"
     },
     {
       "midi": 67,
       "start": 75.0,
-      "duration": 0.25,
-      "hand": "left"
-    },
-    {
-      "midi": 48,
-      "start": 75.25,
       "duration": 0.25,
       "hand": "left"
     },
@@ -2369,13 +2357,13 @@
     {
       "midi": 66,
       "start": 77.75,
-      "duration": 0.25,
+      "duration": 0.75,
       "hand": "right"
     },
     {
       "midi": 78,
       "start": 77.75,
-      "duration": 0.25,
+      "duration": 0.75,
       "hand": "right"
     },
     {
@@ -2403,18 +2391,6 @@
       "hand": "left"
     },
     {
-      "midi": 66,
-      "start": 78.0,
-      "duration": 0.5,
-      "hand": "right"
-    },
-    {
-      "midi": 78,
-      "start": 78.0,
-      "duration": 0.5,
-      "hand": "right"
-    },
-    {
       "midi": 50,
       "start": 78.25,
       "duration": 0.25,
@@ -2429,13 +2405,13 @@
     {
       "midi": 74,
       "start": 78.5,
-      "duration": 0.75,
+      "duration": 1.0,
       "hand": "right"
     },
     {
       "midi": 86,
       "start": 78.5,
-      "duration": 0.75,
+      "duration": 1.0,
       "hand": "right"
     },
     {
@@ -2455,18 +2431,6 @@
       "start": 79.25,
       "duration": 0.25,
       "hand": "left"
-    },
-    {
-      "midi": 74,
-      "start": 79.25,
-      "duration": 0.25,
-      "hand": "right"
-    },
-    {
-      "midi": 86,
-      "start": 79.25,
-      "duration": 0.25,
-      "hand": "right"
     },
     {
       "midi": 52,
@@ -2573,7 +2537,7 @@
     {
       "midi": 69,
       "start": 82.0,
-      "duration": 0.25,
+      "duration": 4.75,
       "hand": "left"
     },
     {
@@ -2581,12 +2545,6 @@
       "start": 82.0,
       "duration": 0.25,
       "hand": "right"
-    },
-    {
-      "midi": 69,
-      "start": 82.25,
-      "duration": 1.5,
-      "hand": "left"
     },
     {
       "midi": 76,
@@ -2605,12 +2563,6 @@
       "start": 82.75,
       "duration": 1.0,
       "hand": "right"
-    },
-    {
-      "midi": 69,
-      "start": 83.75,
-      "duration": 3.0,
-      "hand": "left"
     },
     {
       "midi": 72,
@@ -3209,7 +3161,7 @@
     {
       "midi": 81,
       "start": 102.5,
-      "duration": 0.5,
+      "duration": 1.0,
       "hand": "right"
     },
     {
@@ -3223,12 +3175,6 @@
       "start": 103.0,
       "duration": 0.25,
       "hand": "left"
-    },
-    {
-      "midi": 81,
-      "start": 103.0,
-      "duration": 0.5,
-      "hand": "right"
     },
     {
       "midi": 57,
@@ -5387,13 +5333,7 @@
     {
       "midi": 60,
       "start": 156.125,
-      "duration": 0.125,
-      "hand": "left"
-    },
-    {
-      "midi": 60,
-      "start": 156.25,
-      "duration": 0.5,
+      "duration": 0.625,
       "hand": "left"
     },
     {
@@ -6065,7 +6005,7 @@
     {
       "midi": 79,
       "start": 174.75,
-      "duration": 0.25,
+      "duration": 1.25,
       "hand": "right"
     },
     {
@@ -6073,12 +6013,6 @@
       "start": 175.0,
       "duration": 0.25,
       "hand": "left"
-    },
-    {
-      "midi": 79,
-      "start": 175.0,
-      "duration": 1.0,
-      "hand": "right"
     },
     {
       "midi": 64,
@@ -6251,7 +6185,7 @@
     {
       "midi": 62,
       "start": 180.0,
-      "duration": 0.5,
+      "duration": 1.0,
       "hand": "right"
     },
     {
@@ -6265,12 +6199,6 @@
       "start": 180.5,
       "duration": 1.5,
       "hand": "left"
-    },
-    {
-      "midi": 62,
-      "start": 180.5,
-      "duration": 0.5,
-      "hand": "right"
     },
     {
       "midi": 69,
@@ -6803,13 +6731,7 @@
     {
       "midi": 34,
       "start": 193.875,
-      "duration": 0.125,
-      "hand": "left"
-    },
-    {
-      "midi": 34,
-      "start": 194.0,
-      "duration": 0.25,
+      "duration": 0.375,
       "hand": "left"
     },
     {
@@ -6857,13 +6779,7 @@
     {
       "midi": 62,
       "start": 195.25,
-      "duration": 0.25,
-      "hand": "left"
-    },
-    {
-      "midi": 62,
-      "start": 195.5,
-      "duration": 0.25,
+      "duration": 0.5,
       "hand": "left"
     },
     {
@@ -6911,13 +6827,7 @@
     {
       "midi": 36,
       "start": 196.875,
-      "duration": 0.125,
-      "hand": "left"
-    },
-    {
-      "midi": 36,
-      "start": 197.0,
-      "duration": 0.25,
+      "duration": 0.375,
       "hand": "left"
     },
     {
@@ -6971,13 +6881,7 @@
     {
       "midi": 62,
       "start": 198.25,
-      "duration": 0.25,
-      "hand": "left"
-    },
-    {
-      "midi": 62,
-      "start": 198.5,
-      "duration": 0.25,
+      "duration": 0.5,
       "hand": "left"
     },
     {
@@ -9665,13 +9569,7 @@
     {
       "midi": 62,
       "start": 252.75,
-      "duration": 0.25,
-      "hand": "right"
-    },
-    {
-      "midi": 62,
-      "start": 253.0,
-      "duration": 1.0,
+      "duration": 1.25,
       "hand": "right"
     },
     {
@@ -9863,7 +9761,7 @@
     {
       "midi": 86,
       "start": 257.0,
-      "duration": 2.0,
+      "duration": 6.0,
       "hand": "right"
     },
     {
@@ -9939,12 +9837,6 @@
       "hand": "right"
     },
     {
-      "midi": 86,
-      "start": 260.0,
-      "duration": 3.0,
-      "hand": "right"
-    },
-    {
       "midi": 59,
       "start": 260.5,
       "duration": 0.25,
@@ -10001,7 +9893,7 @@
     {
       "midi": 55,
       "start": 263.5,
-      "duration": 1.0,
+      "duration": 2.5,
       "hand": "left"
     },
     {
@@ -10009,12 +9901,6 @@
       "start": 263.5,
       "duration": 2.0,
       "hand": "right"
-    },
-    {
-      "midi": 55,
-      "start": 264.5,
-      "duration": 1.5,
-      "hand": "left"
     },
     {
       "midi": 79,

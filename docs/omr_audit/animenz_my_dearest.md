@@ -1,11 +1,11 @@
 # OMR audit — `animenz_my_dearest`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 11:37
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\animenz_my_dearest.pdf`
 - MusicXML: `assets\scores\musicxml\animenz_my_dearest.musicxml`
 - JSON: `assets\scores\animenz_my_dearest.json`
-- JSON ≡ reparse: **True** (3643/3643 notes)
+- JSON ≡ reparse: **True** (3541/3541 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 0 / 0
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,7 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 777 same-hand leap(s) ≥12 semitones (OMR risk)
+- 733 same-hand leap(s) ≥12 semitones (OMR risk)
 - 40 unusual duration value(s)
 
 ## MusicXML structure

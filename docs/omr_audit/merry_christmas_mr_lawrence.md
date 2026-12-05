@@ -1,11 +1,11 @@
 # OMR audit — `merry_christmas_mr_lawrence`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:46
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\merry_christmas_mr_lawrence.pdf`
 - MusicXML: `assets\scores\musicxml\merry_christmas_mr_lawrence.musicxml`
 - JSON: `assets\scores\merry_christmas_mr_lawrence.json`
-- JSON ≡ reparse: **True** (1617/1617 notes)
+- JSON ≡ reparse: **True** (1571/1571 notes)
 - BPM JSON/parse: 46 / 100
 - keySignature JSON/parse: -5 / -5
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=46) — practice tempo may be a catalog default
-- 182 same-hand leap(s) ≥12 semitones (OMR risk)
+- 174 same-hand leap(s) ≥12 semitones (OMR risk)
+- 4 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
@@ -51,11 +52,11 @@
 - right leap 12st @ beat 84.083: 66→54
 - right leap 12st @ beat 90.083: 70→58
 - right leap 12st @ beat 90.583: 70→58
-- right leap 12st @ beat 90.583: 58→70
 - right leap 13st @ beat 98.583: 70→57
 - right leap 12st @ beat 110.750: 77→65
 - right leap 13st @ beat 115.750: 85→72
 - right leap 13st @ beat 147.250: 85→72
+- right leap 13st @ beat 162.250: 73→60
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

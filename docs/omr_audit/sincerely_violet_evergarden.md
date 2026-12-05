@@ -1,11 +1,11 @@
 # OMR audit — `sincerely_violet_evergarden`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:14
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\sincerely_violet_evergarden.pdf`
 - MusicXML: `assets\scores\musicxml\sincerely_violet_evergarden.musicxml`
 - JSON: `assets\scores\sincerely_violet_evergarden.json`
-- JSON ≡ reparse: **True** (4405/4405 notes)
+- JSON ≡ reparse: **True** (3825/3825 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: -1 / -1
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 907 same-hand leap(s) ≥12 semitones (OMR risk)
-- 9 unusual duration value(s)
+- 763 same-hand leap(s) ≥12 semitones (OMR risk)
+- 40 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
@@ -27,13 +27,9 @@
 - times: `{"('4', '4')": 1}`
 
 ## Same-hand leaps ≥12st
-- right leap 12st @ beat 4.000: 84→72
 - right leap 12st @ beat 32.000: 77→65
 - right leap 12st @ beat 39.000: 65→77
 - right leap 16st @ beat 48.000: 81→65
-- right leap 12st @ beat 60.000: 79→67
-- right leap 12st @ beat 68.000: 81→69
-- right leap 12st @ beat 72.000: 81→69
 - right leap 12st @ beat 76.000: 81→69
 - right leap 12st @ beat 84.500: 86→74
 - right leap 12st @ beat 92.500: 86→74
@@ -57,6 +53,10 @@
 - right leap 24st @ beat 159.500: 81→57
 - right leap 12st @ beat 166.500: 74→62
 - right leap 14st @ beat 166.500: 62→76
+- right leap 19st @ beat 176.000: 78→97
+- right leap 17st @ beat 177.000: 98→81
+- right leap 23st @ beat 192.000: 74→97
+- right leap 17st @ beat 193.000: 98→81
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

@@ -14,6 +14,7 @@
 - ~~rtt 低延迟对照（不默认换主引擎）~~ → 脚手架见 [战役-rtt对照评测.md](./战役-rtt对照评测.md)
 - 云私教 / 大模型聊天老师
 - **文献对照（不主动开干）**：Cecilia layout-inclusive OMR（[笔记](./papers/Cecilia-Layout-Inclusive-OMR.md)）— 对练习听音中轴影响很小；仅当「进料 OMR 准确率 / 完整谱像原 PDF」升优先级时再评估
+- **产品默认 OMR 进料**：`omr_pipeline` / `omr-from-pdf` 改为 **homr 主、Audiveris 仅失败回退**（仍一律 omrDraft）；曲库 PDF 草稿已全量 homr 重识 **52/52**（`homr_rebuild_20261205T021059Z` + 补跑 `…T044153Z`）。用户点名或新 Fail 再接线，不另开战役。
 
 ## 四端战役外
 

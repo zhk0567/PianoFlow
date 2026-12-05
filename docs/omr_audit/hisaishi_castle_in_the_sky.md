@@ -1,12 +1,12 @@
 # OMR audit — `hisaishi_castle_in_the_sky`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 10:12
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\hisaishi_castle_in_the_sky.pdf`
 - MusicXML: `assets\scores\musicxml\hisaishi_castle_in_the_sky.musicxml`
 - JSON: `assets\scores\hisaishi_castle_in_the_sky.json`
-- JSON ≡ reparse: **True** (213/213 notes)
-- BPM JSON/parse: 80 / 80
+- JSON ≡ reparse: **True** (133/133 notes)
+- BPM JSON/parse: 80 / 100
 - keySignature JSON/parse: 0 / 0
 - Promote to formal? **NO** (automated audits never promote)
 
@@ -15,19 +15,19 @@
 
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
-- 2 same-hand leap(s) ≥12 semitones (OMR risk)
+- MusicXML has no tempo; parser default bpm=100 (JSON bpm=80) — practice tempo may be a catalog default
+- 1 same-hand leap(s) ≥12 semitones (OMR risk)
 - 1 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
 - has_key: True
-- has_tempo: True
+- has_tempo: False
 - octave_changes: `{}`
 - times: `{"('4', '4')": 1}`
 
 ## Same-hand leaps ≥12st
-- left leap 16st @ beat 80.000: 57→41
-- left leap 14st @ beat 84.000: 41→55
+- left leap 15st @ beat 65.000: 45→60
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

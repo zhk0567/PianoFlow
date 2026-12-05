@@ -1,11 +1,11 @@
 # OMR audit — `i_really_want_to_stay_at_your_house`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:18
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\i_really_want_to_stay_at_your_house.pdf`
 - MusicXML: `assets\scores\musicxml\i_really_want_to_stay_at_your_house.musicxml`
 - JSON: `assets\scores\i_really_want_to_stay_at_your_house.json`
-- JSON ≡ reparse: **True** (2465/2465 notes)
+- JSON ≡ reparse: **True** (2350/2350 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: -6 / -6
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 753 same-hand leap(s) ≥12 semitones (OMR risk)
-- 5 unusual duration value(s)
+- 702 same-hand leap(s) ≥12 semitones (OMR risk)
+- 10 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`

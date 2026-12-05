@@ -136,8 +136,10 @@ class _WhiteKey extends StatelessWidget {
         : PracticeStageTheme.colorForHand(hand!);
     final fxEdge = visualFx && lit && identity != null;
 
+    // Instant off: a 140ms color tween outlasted the falling strip and looked
+    // like a stuck highlight after the note had already left the hit line.
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 140),
+      duration: lit ? const Duration(milliseconds: 50) : Duration.zero,
       curve: Curves.easeOut,
       width: width,
       height: height,
@@ -209,7 +211,7 @@ class _BlackKey extends StatelessWidget {
         : PracticeStageTheme.colorForHand(hand!);
 
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 140),
+      duration: lit ? const Duration(milliseconds: 50) : Duration.zero,
       curve: Curves.easeOut,
       decoration: BoxDecoration(
         color: fill,

@@ -503,7 +503,7 @@
     {
       "midi": 84,
       "start": 29.0,
-      "duration": 2.0,
+      "duration": 3.0,
       "hand": "right"
     },
     {
@@ -517,12 +517,6 @@
       "start": 30.5,
       "duration": 1.0,
       "hand": "left"
-    },
-    {
-      "midi": 84,
-      "start": 31.0,
-      "duration": 1.0,
-      "hand": "right"
     },
     {
       "midi": 65,

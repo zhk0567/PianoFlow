@@ -1,11 +1,11 @@
 # OMR audit — `long_zu_theme`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 10:47
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\long_zu_theme.pdf`
 - MusicXML: `assets\scores\musicxml\long_zu_theme.musicxml`
 - JSON: `assets\scores\long_zu_theme.json`
-- JSON ≡ reparse: **True** (2994/2994 notes)
+- JSON ≡ reparse: **True** (2822/2822 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 1 / 1
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,7 +16,7 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 1098 same-hand leap(s) ≥12 semitones (OMR risk)
+- 1023 same-hand leap(s) ≥12 semitones (OMR risk)
 - 40 unusual duration value(s)
 
 ## MusicXML structure
@@ -43,12 +43,8 @@
 - right leap 12st @ beat 66.500: 69→81
 - right leap 12st @ beat 66.750: 81→69
 - right leap 12st @ beat 66.750: 69→81
-- right leap 12st @ beat 67.000: 81→69
-- right leap 12st @ beat 67.000: 69→81
 - right leap 17st @ beat 67.500: 81→64
 - right leap 12st @ beat 67.500: 64→76
-- right leap 12st @ beat 68.000: 76→64
-- right leap 12st @ beat 68.000: 64→76
 - right leap 17st @ beat 69.875: 81→64
 - right leap 12st @ beat 69.875: 64→76
 - right leap 14st @ beat 70.000: 76→62
@@ -57,6 +53,10 @@
 - right leap 12st @ beat 71.000: 67→79
 - right leap 12st @ beat 71.500: 69→81
 - right leap 16st @ beat 72.750: 83→67
+- right leap 12st @ beat 72.750: 67→79
+- right leap 15st @ beat 73.500: 79→64
+- right leap 12st @ beat 73.500: 64→76
+- right leap 14st @ beat 75.500: 81→67
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

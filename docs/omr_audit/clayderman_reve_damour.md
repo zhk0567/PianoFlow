@@ -1,12 +1,12 @@
 # OMR audit — `clayderman_reve_damour`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 10:21
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\clayderman_reve_damour.pdf`
 - MusicXML: `assets\scores\musicxml\clayderman_reve_damour.musicxml`
 - JSON: `assets\scores\clayderman_reve_damour.json`
-- JSON ≡ reparse: **True** (1104/1104 notes)
-- BPM JSON/parse: 72 / 72
+- JSON ≡ reparse: **True** (1087/1087 notes)
+- BPM JSON/parse: 72 / 100
 - keySignature JSON/parse: -2 / -2
 - Promote to formal? **NO** (automated audits never promote)
 
@@ -15,13 +15,14 @@
 
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
-- 250 same-hand leap(s) ≥12 semitones (OMR risk)
+- MusicXML has no tempo; parser default bpm=100 (JSON bpm=72) — practice tempo may be a catalog default
+- 236 same-hand leap(s) ≥12 semitones (OMR risk)
 - 2 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
 - has_key: True
-- has_tempo: True
+- has_tempo: False
 - octave_changes: `{}`
 - times: `{"('4', '4')": 1}`
 

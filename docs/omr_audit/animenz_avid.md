@@ -1,11 +1,11 @@
 # OMR audit — `animenz_avid`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:16
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\animenz_avid.pdf`
 - MusicXML: `assets\scores\musicxml\animenz_avid.musicxml`
 - JSON: `assets\scores\animenz_avid.json`
-- JSON ≡ reparse: **True** (2772/2772 notes)
+- JSON ≡ reparse: **True** (2230/2230 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 3 / 3
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 438 same-hand leap(s) ≥12 semitones (OMR risk)
-- 3 unusual duration value(s)
+- 387 same-hand leap(s) ≥12 semitones (OMR risk)
+- 40 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
@@ -43,20 +43,20 @@
 - right leap 12st @ beat 75.500: 76→64
 - right leap 14st @ beat 76.500: 55→69
 - right leap 15st @ beat 78.750: 86→71
-- right leap 12st @ beat 79.000: 83→71
 - right leap 12st @ beat 79.500: 74→86
 - right leap 17st @ beat 79.750: 86→69
-- right leap 12st @ beat 80.000: 81→69
 - right leap 12st @ beat 80.500: 81→93
 - right leap 26st @ beat 81.500: 93→67
 - right leap 12st @ beat 81.500: 67→79
 - right leap 13st @ beat 81.750: 79→66
-- right leap 12st @ beat 82.000: 78→66
 - right leap 26st @ beat 83.500: 90→64
 - right leap 12st @ beat 83.500: 64→76
-- right leap 12st @ beat 84.000: 79→67
 - right leap 12st @ beat 84.500: 79→91
 - right leap 17st @ beat 85.750: 91→74
+- right leap 15st @ beat 86.250: 86→71
+- right leap 12st @ beat 86.750: 83→71
+- right leap 12st @ beat 87.250: 74→86
+- right leap 17st @ beat 87.750: 86→69
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

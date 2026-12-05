@@ -19,7 +19,7 @@ Set-Location F:\commercial\PianoFlow
 ```
 
 - Audiveris：已装在 `third_party/omr/.../Audiveris.exe`  
-- homr：仓库根 `.venv-homr`（Python 3.12 + `homr[cpu]`）。首次推理从 GitHub 拉 ONNX（国内可能很慢）；权重在 `.venv-homr\Lib\site-packages\homr\`。也可先下到 `third_party\omr\homr_checkpoints\` 再拷入。推荐：
+- homr：仓库根 `.venv-homr`（Python 3.12 + `homr[cpu]`）。权重默认从 GitHub `onnx_checkpoints` 拉取；国内可用 HuggingFace 镜像（`hf-mirror.com/leejsool/dsmuse-models` 的 `homr_segnet_308.onnx` / `homr_encoder_509.onnx` / `homr_decoder_509.onnx`，按包内文件名拷到 `segmentation/` 与 `transformer/`）。缓存可放 `third_party\omr\homr_checkpoints\`。推荐：
 
 ```powershell
 # 探测是否可用（不跑整集）
@@ -28,15 +28,27 @@ python .\scripts\omr_engine_bench.py --probe
 # 仅探测 + 检查 PDF 是否存在
 python .\scripts\omr_engine_bench.py --dry-run
 
-# 跑 Audiveris（可先 --ids xiao_xing_xing）
-python .\scripts\omr_engine_bench.py --engines audiveris --ids xiao_xing_xing
+# 跑 Audiveris（五线谱基线）
+python .\scripts\omr_engine_bench.py --engines audiveris --ids fur_elise_woo59
 
-# 跑 homr（内部用 py -3.12 / uvx）
-python .\scripts\omr_engine_bench.py --engines homr --ids xiao_xing_xing
+# 跑 homr
+python .\scripts\omr_engine_bench.py --engines homr --ids fur_elise_woo59
 
-# 双引擎小集
-python .\scripts\omr_engine_bench.py --engines audiveris,homr --ids xiao_xing_xing,bella_ciao
+# 双引擎小集（默认不含简谱负例）
+python .\scripts\omr_engine_bench.py --engines audiveris,homr --ids fur_elise_woo59,pachelbel_canon_d,clayderman_reve_damour
+
+# 含简谱负例（期望明确拒绝，不计引擎能力失败）
+python .\scripts\omr_engine_bench.py --engines audiveris,homr --include-oos --ids xiao_xing_xing,bella_ciao
 ```
+
+## 失败分类
+
+| failure_class | 含义 |
+|---------------|------|
+| `out_of_scope_jianpu` | 简谱；西文 OMR 正确拒绝 |
+| `no_western_staff` | 嗅探不到五线谱，拒喂引擎 |
+| `export_empty` / `engine_error` | 引擎侧真实失败（才算能力差距） |
+
 
 ## 指标（v1）
 

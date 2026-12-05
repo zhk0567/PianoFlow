@@ -37,6 +37,7 @@ abstract final class ScoreKindPolicy {
     'i_really_want_to_stay_at_your_house',
     'jay_chou_qing_tian',
     'jojo_steel_ball_run_dance',
+    'jue_bie_shu_omr_homr',
     'justin_bieber_love_yourself',
     'kexi_mei_ruguo',
     'long_zu_theme',

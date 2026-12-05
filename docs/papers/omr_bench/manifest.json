@@ -1,50 +1,75 @@
 {
-  "version": 1,
+  "version": 2,
   "goal": "少失败能练 + 草稿音更准",
   "policy": "results are omrDraft only; never promote to formal",
-  "preprocess": "scripts.omr_pipeline.preprocess_pdf_for_omr @300dpi staff pages",
+  "preprocess": "scripts.omr_pipeline.preprocess_pdf_for_omr @300dpi staff pages + notation sniff",
+  "notes": [
+    "Audiveris/homr 仅面向五线谱（western_staff）。简谱（jianpu）为负例：期望明确失败，不计引擎能力回归。",
+    "2026-12：xiao_xing_xing / bella_ciao 实测为简谱，曾被误标为 easy 基线导致假失败。"
+  ],
   "scores": [
     {
-      "id": "xiao_xing_xing",
-      "pdf": "third_party/scores_pdf/xiao_xing_xing.pdf",
+      "id": "fur_elise_woo59",
+      "pdf": "third_party/scores_pdf/fur_elise_woo59.pdf",
       "tier": "easy",
-      "note": "成功率基线"
+      "notation": "western_staff",
+      "note": "公开域五线谱；成功率基线"
     },
     {
-      "id": "bella_ciao",
-      "pdf": "third_party/scores_pdf/bella_ciao.pdf",
+      "id": "pachelbel_canon_d",
+      "pdf": "third_party/scores_pdf/pachelbel_canon_d.pdf",
       "tier": "easy_mid",
-      "note": "导出稳定性"
+      "notation": "western_staff",
+      "note": "公开域五线谱；导出稳定性"
     },
     {
       "id": "clayderman_reve_damour",
       "pdf": "third_party/scores_pdf/clayderman_reve_damour.pdf",
       "tier": "mid",
-      "note": "钢琴织体"
+      "notation": "western_staff",
+      "note": "钢琴织体；已验证可导出"
     },
     {
       "id": "beethoven_moonlight_sonata",
       "pdf": "third_party/scores_pdf/beethoven_moonlight_sonata.pdf",
       "tier": "mid_hard",
+      "notation": "western_staff",
       "note": "经典钢琴"
     },
     {
       "id": "hisaishi_castle_in_the_sky",
       "pdf": "third_party/scores_pdf/hisaishi_castle_in_the_sky.pdf",
       "tier": "mid_hard",
+      "notation": "western_staff",
       "note": "改编谱"
     },
     {
       "id": "jue_bie_shu",
       "pdf": "third_party/scores_pdf/jue_bie_shu.pdf",
       "tier": "hard",
+      "notation": "western_staff",
       "note": "密织；现网痛点"
     },
     {
       "id": "rush_e",
       "pdf": "third_party/scores_pdf/rush_e.pdf",
       "tier": "hard",
+      "notation": "western_staff",
       "note": "极密压力"
+    },
+    {
+      "id": "xiao_xing_xing",
+      "pdf": "third_party/scores_pdf/xiao_xing_xing.pdf",
+      "tier": "out_of_scope",
+      "notation": "jianpu",
+      "note": "简谱负例：西文 OMR 应明确拒绝（Audiveris: No regularly spaced lines；homr: No staffs）"
+    },
+    {
+      "id": "bella_ciao",
+      "pdf": "third_party/scores_pdf/bella_ciao.pdf",
+      "tier": "out_of_scope",
+      "notation": "jianpu",
+      "note": "简谱负例：曾误标 easy_mid；Audiveris 伪 interline≈397px"
     }
   ],
   "engines": [
@@ -55,7 +80,7 @@
     },
     {
       "id": "homr",
-      "via": "uvx --from homr[cpu] OR py -3.12 -m homr",
+      "via": "uvx --from homr[cpu] OR .venv-homr\\Scripts\\homr.exe",
       "license": "AGPL-3.0",
       "python": "3.11-3.12"
     },

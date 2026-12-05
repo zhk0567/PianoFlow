@@ -1,11 +1,11 @@
 # OMR audit — `animenz_will`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 11:53
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\animenz_will.pdf`
 - MusicXML: `assets\scores\musicxml\animenz_will.musicxml`
 - JSON: `assets\scores\animenz_will.json`
-- JSON ≡ reparse: **True** (2638/2638 notes)
+- JSON ≡ reparse: **True** (2370/2370 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: -2 / -2
 - Promote to formal? **NO** (automated audits never promote)
@@ -16,8 +16,8 @@
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 585 same-hand leap(s) ≥12 semitones (OMR risk)
-- 18 unusual duration value(s)
+- 522 same-hand leap(s) ≥12 semitones (OMR risk)
+- 40 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
@@ -31,12 +31,8 @@
 - right leap 12st @ beat 17.000: 77→89
 - right leap 17st @ beat 18.000: 89→72
 - right leap 12st @ beat 21.500: 72→84
-- right leap 12st @ beat 22.000: 84→72
-- right leap 12st @ beat 22.000: 72→84
 - right leap 14st @ beat 24.000: 84→70
 - right leap 12st @ beat 25.500: 75→87
-- right leap 12st @ beat 26.000: 87→75
-- right leap 12st @ beat 26.000: 75→87
 - right leap 13st @ beat 26.500: 87→74
 - right leap 12st @ beat 26.500: 74→86
 - right leap 16st @ beat 27.500: 86→70
@@ -45,7 +41,6 @@
 - right leap 12st @ beat 73.500: 77→65
 - right leap 12st @ beat 75.500: 65→77
 - right leap 12st @ beat 78.500: 70→82
-- right leap 12st @ beat 80.000: 84→72
 - right leap 26st @ beat 80.500: 84→58
 - right leap 12st @ beat 83.500: 85→73
 - right leap 12st @ beat 83.500: 73→85
@@ -53,10 +48,15 @@
 - right leap 13st @ beat 85.500: 85→72
 - right leap 12st @ beat 85.500: 72→84
 - right leap 16st @ beat 85.750: 84→68
-- right leap 12st @ beat 86.000: 80→68
 - right leap 12st @ beat 87.500: 80→68
 - right leap 12st @ beat 87.500: 68→80
 - right leap 14st @ beat 89.000: 82→68
+- right leap 12st @ beat 89.000: 68→80
+- right leap 14st @ beat 89.500: 80→66
+- right leap 12st @ beat 89.500: 66→78
+- right leap 13st @ beat 89.750: 78→65
+- right leap 14st @ beat 91.500: 77→63
+- right leap 12st @ beat 91.500: 63→75
 
 ## Promote blockers
 - Human visual proofread against PDF not automated (PDF is image-only).

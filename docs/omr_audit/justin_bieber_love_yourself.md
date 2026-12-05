@@ -1,11 +1,11 @@
 # OMR audit — `justin_bieber_love_yourself`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 10:34
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\justin_bieber_love_yourself.pdf`
 - MusicXML: `assets\scores\musicxml\justin_bieber_love_yourself.musicxml`
 - JSON: `assets\scores\justin_bieber_love_yourself.json`
-- JSON ≡ reparse: **True** (1246/1246 notes)
+- JSON ≡ reparse: **True** (1241/1241 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 0 / 0
 - Promote to formal? **NO** (automated audits never promote)

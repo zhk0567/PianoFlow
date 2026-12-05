@@ -1,12 +1,12 @@
 # OMR audit — `rush_e`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 10:27
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\rush_e.pdf`
 - MusicXML: `assets\scores\musicxml\rush_e.musicxml`
 - JSON: `assets\scores\rush_e.json`
-- JSON ≡ reparse: **True** (877/877 notes)
-- BPM JSON/parse: 40 / 40
+- JSON ≡ reparse: **True** (811/811 notes)
+- BPM JSON/parse: 40 / 100
 - keySignature JSON/parse: 0 / 0
 - Promote to formal? **NO** (automated audits never promote)
 
@@ -15,13 +15,13 @@
 
 ## Warnings
 - omrDraft: PDF image proofreading required before scoreKind=formal
-- 222 same-hand leap(s) ≥12 semitones (OMR risk)
-- 6 unusual duration value(s)
+- MusicXML has no tempo; parser default bpm=100 (JSON bpm=40) — practice tempo may be a catalog default
+- 199 same-hand leap(s) ≥12 semitones (OMR risk)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
 - has_key: True
-- has_tempo: True
+- has_tempo: False
 - octave_changes: `{}`
 - times: `{"('4', '4')": 1}`
 
@@ -46,9 +46,9 @@
 - right leap 12st @ beat 9.375: 76→88
 - right leap 12st @ beat 9.500: 88→76
 - right leap 12st @ beat 9.625: 76→88
-- right leap 12st @ beat 9.750: 88→76
-- right leap 12st @ beat 9.875: 76→88
-- right leap 24st @ beat 10.000: 88→64
+- right leap 24st @ beat 9.750: 88→64
+- right leap 12st @ beat 9.875: 64→76
+- right leap 12st @ beat 10.000: 76→64
 - right leap 12st @ beat 10.125: 64→76
 - right leap 12st @ beat 10.250: 76→64
 - right leap 12st @ beat 10.375: 64→76

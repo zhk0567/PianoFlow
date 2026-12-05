@@ -1,6 +1,6 @@
 # OMR audit — `matryoshka_sacred_play`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 12:06
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\matryoshka_sacred_play.pdf`
 - MusicXML: `assets\scores\musicxml\matryoshka_sacred_play.musicxml`

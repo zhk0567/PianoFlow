@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Ten selectable visual worlds (see `docs/视觉方向-10案.md`).
+/// Visual world tokens. Product shell locks to [VisualWorldId.echoRefine].
 enum VisualWorldId {
   echoRefine,
   midnightHall,

@@ -1,11 +1,11 @@
 # OMR audit — `chu_bu_ke_ji`
 
-- Generated: 2026-10-18 09:48
+- Generated: 2026-12-05 10:58
 - scoreKind: **omrDraft**
 - PDF: `third_party\scores_pdf\chu_bu_ke_ji.pdf`
 - MusicXML: `assets\scores\musicxml\chu_bu_ke_ji.musicxml`
 - JSON: `assets\scores\chu_bu_ke_ji.json`
-- JSON ≡ reparse: **True** (400/400 notes)
+- JSON ≡ reparse: **True** (381/381 notes)
 - BPM JSON/parse: 100 / 100
 - keySignature JSON/parse: 0 / 0
 - Promote to formal? **NO** (automated audits never promote)
@@ -17,7 +17,8 @@
 - omrDraft: PDF image proofreading required before scoreKind=formal
 - MusicXML has no <key>/fifths — OMR often drops key signature
 - MusicXML has no tempo; parser default bpm=100 (JSON bpm=100) — practice tempo may be a catalog default
-- 206 same-hand leap(s) ≥12 semitones (OMR risk)
+- 187 same-hand leap(s) ≥12 semitones (OMR risk)
+- 15 unusual duration value(s)
 
 ## MusicXML structure
 - clefs: `[('F', '4', None), ('G', '2', None)]`
